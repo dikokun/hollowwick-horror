@@ -163,7 +163,7 @@ function draw(){
   .sort((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)-Math.hypot(a.x-p.x,a.y-p.y));
  for(const sp of sprites){
   if(sp.kind==='monster')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
-   c.save();c.translate(x,y-size*.62);c.scale(size/230,size/230);
+   c.save();c.translate(x,y-size*.27);c.scale(size/230,size/230); // shroud hem + shadow land on the floor line y
    drawMonster(c,{x:0,y:0},time,Math.min(1,2.2/Math.max(1,size/160)));c.restore()});
   else if(sp.kind==='candle')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
    drawPickup(c,x,y-size*.28,'candle',time,Math.max(.5,Math.min(1.5,size/260)));
@@ -240,7 +240,7 @@ function draw(){
 }
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=4.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
- if(shot==='2'){loadZone(1);p.x=2.5;p.y=8.5;p.angle=0;monster.x=4.5;monster.y=8.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
+ if(shot==='2'){loadZone(1);p.x=2.5;p.y=8.5;p.angle=.46;monster.x=4.5;monster.y=9.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
  if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=6.2;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Bell weight held. To the door, fast.'}
  if(shot==='4'){loadZone(4);items=[];state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
