@@ -212,10 +212,10 @@ function draw(){
   if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
 }
 if(shot){state='play';
- if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=8.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
- if(shot==='2'){loadZone(1);p.x=1.5;p.y=9.5;p.angle=-.15;monster.x=8.5;monster.y=9.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
+ if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=6.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
+ if(shot==='2'){loadZone(1);p.x=5.5;p.y=8.5;p.angle=-.35;monster.x=8.5;monster.y=5.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
  if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Pemberat lonceng. Ke pintu, cepat.'}
- if(shot==='4'){loadZone(4);state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
+ if(shot==='4'){loadZone(4);items=[];state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
 }else{loadZone(0);let last=performance.now();
  (function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)})(last)}
