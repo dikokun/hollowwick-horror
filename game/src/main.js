@@ -14,7 +14,7 @@ function solid(map,x,y){const ch=cellAt(map,x,y);return ch==='#'||ch==='D'}
 function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[];hasKey=false;
  map.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
   if(ch==='P'){p.x=x+.5;p.y=y+.5;p.angle=0}
-  if(x===8&&y===5)items.push({x:8.5,y:5.5,kind:['counter','valve','window','glass','bell'][i]});
+  if(x===8&&y===5&&ch!== '#')items.push({x:8.5,y:5.5,kind:['counter','valve','window','glass','bell'][i]});
   if(ch==='M'){monster.x=x+.5;monster.y=y+.5;monster.state='drift'}
   if(ch==='K')items.push({x:x+.5,y:y+.5,kind:'key'});
   if(ch==='O')items.push({x:x+.5,y:y+.5,kind:'oil'});
