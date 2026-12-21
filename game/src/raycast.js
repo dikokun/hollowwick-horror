@@ -88,13 +88,18 @@ export function drawLantern(c,lit,t,bob){
   const halo=c.createRadialGradient(0,-8,20,0,-8,340);
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
- // hand gripping the handle: sleeve, wrist, fingers wrapped over the bar
- c.fillStyle='#24365a';c.beginPath();c.moveTo(120,150);c.quadraticCurveTo(74,40,28,-108);c.lineTo(58,-126);c.quadraticCurveTo(104,-30,164,128);c.closePath();c.fill();
- c.fillStyle='#c9a24a';c.beginPath();c.moveTo(36,-96);c.lineTo(64,-112);c.lineTo(72,-96);c.lineTo(46,-80);c.closePath();c.fill(); // cuff trim
- c.fillStyle='#d9b28c';c.beginPath();c.ellipse(16,-126,27,20,-.4,0,7);c.fill(); // palm
- c.strokeStyle='#c9a582';c.lineWidth=11;c.lineCap='round';
- for(let i=0;i<4;i++){c.beginPath();c.moveTo(-4+i*13,-140);c.quadraticCurveTo(-6+i*13,-164,4+i*13,-170);c.stroke()} // fingers over handle
- c.fillStyle='#d9b28c';c.beginPath();c.ellipse(40,-112,10,16,.7,0,7);c.fill(); // thumb
+ // hand gripping the handle from below-right: forearm, cuff, palm, curled fingers
+ c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(170,170);c.quadraticCurveTo(110,30,44,-96);c.lineTo(96,-128);c.quadraticCurveTo(150,-10,230,140);c.closePath();c.fill();
+ c.fillStyle='#2a3d63';c.beginPath();c.moveTo(150,150);c.quadraticCurveTo(102,26,52,-88);c.lineTo(84,-108);c.quadraticCurveTo(132,-6,196,128);c.closePath();c.fill();
+ c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(46,-84);c.lineTo(88,-110);c.lineTo(100,-88);c.lineTo(60,-62);c.closePath();c.fill(); // shirt cuff
+ c.fillStyle='#b98a63';c.beginPath();c.ellipse(38,-118,30,24,-.45,0,7);c.fill(); // palm shadow side
+ c.fillStyle='#d9b28c';c.beginPath();c.ellipse(30,-126,28,22,-.45,0,7);c.fill(); // palm
+ c.lineCap='round';
+ const fingers=[[-16,-138,15],[-2,-148,17],[13,-152,17],[28,-148,15]];
+ for(const[fx,fy,fl]of fingers){
+  c.strokeStyle='#b98a63';c.lineWidth=15;c.beginPath();c.moveTo(fx+4,fy+16);c.quadraticCurveTo(fx,fy-fl*.4,fx+8,fy-fl);c.stroke();
+  c.strokeStyle='#d9b28c';c.lineWidth=12;c.beginPath();c.moveTo(fx,fy+14);c.quadraticCurveTo(fx-3,fy-fl*.4,fx+5,fy-fl);c.stroke();}
+ c.strokeStyle='#d9b28c';c.lineWidth=14;c.beginPath();c.moveTo(52,-104);c.quadraticCurveTo(66,-128,54,-146);c.stroke(); // thumb
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();
