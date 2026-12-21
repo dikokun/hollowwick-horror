@@ -68,7 +68,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  }
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
- const reach=(lit?1.9+oil*.032:0.55)*flick;
+ const reach=(lit?1.1+oil*.018:0.4)*flick;
  for(let i=0;i<cols;i++){
   const ang=p.angle-fov/2+fov*i/cols;
   const r=castRay(map,p.x,p.y,ang);
@@ -76,7 +76,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
   const h=Math.min(1600,640/corr),y0=360-h/2;
   const sx=Math.floor(r.wallX*124);
   c.drawImage(tex,sx,0,4,128,i*colW,y0,colW+1,h);
-  const shade=Math.min(.88,corr/reach)+(r.side?.12:0);
+  const shade=Math.min(.96,corr/reach)+(r.side?.12:0);
   c.fillStyle=r.hit==='D'?`rgba(120,70,20,${Math.min(.85,shade*.8)})`:`rgba(2,3,6,${shade})`;
   c.fillRect(i*colW,y0,colW+1,h);
   if(r.hit==='D'){c.fillStyle=`rgba(255,190,90,${Math.max(0,.5-corr*.08)})`;c.fillRect(i*colW,y0+h*.42,colW+1,3)}
