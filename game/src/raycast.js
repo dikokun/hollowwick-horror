@@ -99,7 +99,7 @@ export function drawSprite(c,p,obj,zbuf,drawFn){
  drawFn(screenX,360+size*.5,size,dist);
 }
 export function drawLantern(c,lit,t,bob){
- c.save();c.translate(1105,470+bob);c.scale(.55,.55);c.rotate(Math.sin(t*1.8)*.03);
+ c.save();c.translate(1105,400+bob);c.scale(.55,.55);c.rotate(Math.sin(t*1.8)*.03);
  c.strokeStyle='#2a2f38';c.lineWidth=13;c.beginPath();c.arc(0,-88,52,Math.PI,0);c.stroke(); // handle
  c.fillStyle='#171c26';c.fillRect(-58,-92,116,20); // cap
  c.fillStyle='#232b3a';c.fillRect(-66,72,132,34); // base
