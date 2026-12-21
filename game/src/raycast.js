@@ -120,8 +120,8 @@ export function drawLantern(c,lit,t,bob){
 
  // model design: sleeve broad at edge tapered, wrist narrower, cuff overlaps wrist
  c.fillStyle='#222522';c.beginPath();c.moveTo(190,560);c.quadraticCurveTo(120,300,28,60);c.lineTo(110,10);c.quadraticCurveTo(190,260,330,470);c.lineTo(330,560);c.closePath();c.fill();
- c.fillStyle='#805b48';c.beginPath();c.moveTo(8,30);c.lineTo(0,-40);c.quadraticCurveTo(-40,-60,-42,-110);c.quadraticCurveTo(-28,-146,10,-144);c.quadraticCurveTo(42,-130,36,-70);c.lineTo(44,10);c.closePath();c.fill();
- c.fillStyle='#171b19';c.beginPath();c.moveTo(24,12);c.lineTo(104,-32);c.lineTo(122,-6);c.lineTo(42,40);c.closePath();c.fill();
+ c.fillStyle='#805b48';c.beginPath();c.moveTo(28,-30);c.quadraticCurveTo(-44,-44,-46,-104);c.quadraticCurveTo(-32,-146,10,-144);c.quadraticCurveTo(46,-132,40,-84);c.quadraticCurveTo(38,-48,58,-30);c.closePath();c.fill();
+ c.fillStyle='#171b19';c.beginPath();c.moveTo(20,-28);c.lineTo(96,-58);c.lineTo(112,-30);c.lineTo(38,2);c.closePath();c.fill();
  // handle legs visible both sides, middle hidden by fist
  c.strokeStyle='#59544a';c.lineWidth=10;c.lineCap='round';
  c.beginPath();c.arc(0,-88,52,Math.PI,Math.PI*1.32);c.stroke();
