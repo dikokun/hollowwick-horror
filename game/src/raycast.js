@@ -119,7 +119,7 @@ export function drawLantern(c,lit,t,bob){
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
 
  // forearm from bottom edge, fist gripping handle top
- c.strokeStyle='#c9a582';c.lineWidth=44;c.lineCap='round';
+ c.strokeStyle='#c9a582';c.lineWidth=72;c.lineCap='round';
  c.beginPath();c.moveTo(300,560);c.quadraticCurveTo(150,180,18,-96);c.stroke();
  c.fillStyle='#dcb98f';c.beginPath();c.ellipse(0,-108,36,24,0,0,7);c.fill();
  // gauge
