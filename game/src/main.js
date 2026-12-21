@@ -38,6 +38,16 @@ function moveEntity(e,dx,dy,map,r=.22){
  if(!solid(map,e.x+dx+Math.sign(dx)*r,e.y))e.x+=dx;
  if(!solid(map,e.x,e.y+dy+Math.sign(dy)*r))e.y+=dy;
 }
+const PROP_SOLID=['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'];
+function resolveProps(e,r,map,px,py){ // slide around furniture instead of freezing against it
+ for(const it of items){if(!PROP_SOLID.includes(it.kind))continue;
+  const dx=e.x-it.x,dy=e.y-it.y,d=Math.hypot(dx,dy);
+  if(d<r){const nx=d>.001?dx/d:1,ny=d>.001?dy/d:0;
+   e.x=it.x+nx*r;e.y=it.y+ny*r;
+   if(solid(map,e.x,e.y)){e.x=px;e.y=py;return}}}}
+function randomOpen(map){for(let i=0;i<40;i++){const x=1.5+Math.random()*13,y=1.5+Math.random()*8;
+  if(!solid(map,x,y)&&!items.some(it=>PROP_SOLID.includes(it.kind)&&Math.hypot(x-it.x,y-it.y)<.6))return[x,y]}
+ return[monster.x,monster.y]}
 function los(map,x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1);
  for(let t=.06;t<.94;t+=.05/d){if(solid(map,x1+(x2-x1)*t,y1+(y2-y1)*t))return false}return true}
 function update(dt){
@@ -52,8 +62,7 @@ function update(dt){
  if(f||s){const len=Math.hypot(f,s);f/=len;s/=len;
   const dx=(Math.cos(p.angle)*f-Math.sin(p.angle)*s)*speed*dt;
   const dy=(Math.sin(p.angle)*f+Math.cos(p.angle)*s)*speed*dt;
-  const px=p.x,py=p.y;moveEntity(p,dx,dy,map);
-  if(items.some(it=>['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'].includes(it.kind)&&Math.hypot(p.x-it.x,p.y-it.y)<.4)){p.x=px;p.y=py}
+  const px=p.x,py=p.y;moveEntity(p,dx,dy,map);resolveProps(p,.42,map,px,py);
   stepT-=dt;if(stepT<=0){stepT=running?.27:.42;step(running)}}
  if(lit){oil-=dt*(running?2.5:1.9);if(oil<=0){oil=0;lit=false;msg='The lantern died. Find oil.';msgT=3}}
  // sanity: darkness and looking at it drain you; candle safe-zones restore (tension/release)
@@ -70,7 +79,7 @@ function update(dt){
  let ms=(monster.state==='hunt'?2.25:monster.state==='suspicion'?1.35:.65)*(1+zone*.07);
  if(monster.state==='drift'){monster.timer-=dt;
   if(monster.timer<=0){monster.timer=3+Math.random()*3;
-   monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8}}
+   [monster.tx,monster.ty]=randomOpen(map)}}
  // BFS pathfinding so the monster routes around walls
  let wx=monster.tx,wy=monster.ty;
  {const sx=Math.floor(monster.x),sy=Math.floor(monster.y),gx=Math.floor(monster.tx),gy=Math.floor(monster.ty);
@@ -78,18 +87,19 @@ function update(dt){
   while(q.length){const[x,y]=q.shift();if(x===gx&&y===gy)break;
    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
     if(prev.has(key(nx,ny))||solid(map,nx+.5,ny+.5))continue;
+    if(!(nx===gx&&ny===gy)&&items.some(it=>PROP_SOLID.includes(it.kind)&&Math.floor(it.x)===nx&&Math.floor(it.y)===ny))continue;
     prev.set(key(nx,ny),[x,y]);q.push([nx,ny])}}
   if(prev.has(key(gx,gy))){let cur=[gx,gy];
    while(prev.get(key(cur[0],cur[1]))&&!(prev.get(key(cur[0],cur[1]))[0]===sx&&prev.get(key(cur[0],cur[1]))[1]===sy))cur=prev.get(key(cur[0],cur[1]));
    wx=cur[0]+.5;wy=cur[1]+.5}}
  const mdx=wx-monster.x,mdy=wy-monster.y,mdl=Math.hypot(mdx,mdy);
  if(mdl>.15){const mx=monster.x,my=monster.y;moveEntity(monster,mdx/mdl*ms*dt,mdy/mdl*ms*dt,map,.3);
-   if(items.some(it=>['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'].includes(it.kind)&&Math.hypot(monster.x-it.x,monster.y-it.y)<.45)){monster.x=mx;monster.y=my}}
+   resolveProps(monster,.47,map,mx,my)}
  else if(monster.state==='suspicion')monster.state='drift';
  heartbeat(Math.max(0,1-md/8),dt);
  hitT=Math.max(0,hitT-dt);
  if(md<.62&&hitT<=0){hearts--;hitT=1.5;sting();trauma=1;monster.state='drift';
-  monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8;monster.timer=4;
+  [monster.tx,monster.ty]=randomOpen(map);monster.timer=4;
   if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
  for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&!(it.kind==='oil'&&oil>92)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
   it.taken=true;pickup();
