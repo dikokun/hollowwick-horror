@@ -228,7 +228,7 @@ function draw(){
   drawMonster(c,{x:640,y:300},time,.96);
   c.fillStyle='#e8ddc4';c.font='700 84px Georgia,serif';c.fillText('THE WICK IS OUT',640,560);
   c.font='italic 25px Georgia,serif';c.fillStyle='#c9b896';c.fillText('It wears your light now. Click to try again.',640,612)}
- if(state==='escape'){c.fillStyle='rgba(8,14,22,.82)';c.fillRect(0,0,1280,720);c.textAlign='center';
+ if(state==='escape'){c.fillStyle='#0a1018';c.fillRect(0,0,1280,720);c.textAlign='center';
   const g=c.createRadialGradient(640,180,20,640,180,520);
   g.addColorStop(0,'rgba(220,240,255,.45)');g.addColorStop(1,'rgba(220,240,255,0)');
   c.fillStyle=g;c.fillRect(0,0,1280,720);
