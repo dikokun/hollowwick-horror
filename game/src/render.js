@@ -34,7 +34,7 @@ export function drawRoom(c,z,t){
  c.fillStyle=PAL.amber;c.beginPath();c.arc(676,28,5,0,7);c.fill();
 }
 export function drawPickup(c,x,y,kind,t,scale=1){
- const bob=Math.sin(t*3+x)*4*scale;c.save();c.translate(x,y+bob);c.scale(scale,scale);
+ const bob=Math.sin(t*3+x)*4*scale;c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(x,y+24*scale,18*scale,5*scale,0,0,7);c.fill();c.save();c.translate(x,y+bob);c.scale(scale,scale);
  if(kind==='oil'){c.fillStyle='#7a4a1e';c.fillRect(-13,-18,26,36);c.fillStyle=PAL.amber;c.fillRect(-13,-18,26,9);c.fillStyle=PAL.core;c.beginPath();c.ellipse(0,2,6,10,0,0,7);c.fill()}
  else if(kind==='candle'){c.fillStyle='#2a2118';c.fillRect(-16,14,32,6);c.fillStyle='#e8ddc4';c.fillRect(-8,-14,16,30);c.fillStyle='#c9b896';c.fillRect(-8,-14,5,30);const f=1+Math.sin(t*11+x)*.15;c.fillStyle='#ffb25a';c.beginPath();c.ellipse(0,-24,6*f,12*f,0,0,7);c.fill();c.fillStyle='#fff3d0';c.beginPath();c.ellipse(0,-21,3*f,7*f,0,0,7);c.fill()}
  else if(kind==='note'){c.fillStyle='#e8ddc4';c.fillRect(-14,-18,28,36);c.fillStyle='#8e2b2b';c.fillRect(-14,-18,28,7);c.strokeStyle='#5a4a33';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-9,-4+i*7);c.lineTo(9,-4+i*7);c.stroke()}}
@@ -92,8 +92,8 @@ export function drawMonster(c,m,t,alpha=1){
  c.strokeStyle='#0d0f14';c.lineWidth=13;c.lineCap='round';
  c.beginPath();c.moveTo(-24,-52);c.quadraticCurveTo(-58,-6,-50+sway,58);c.stroke(); // long arms
  c.beginPath();c.moveTo(24,-52);c.quadraticCurveTo(58,-6,50-sway,58);c.stroke();
- c.strokeStyle='#cfc4ae';c.lineWidth=3.4;
- for(const s of[-1,1])for(let i=0;i<3;i++){c.beginPath();c.moveTo(s*50-(s>0?sway:-sway),58);c.lineTo(s*(44+i*8)-(s>0?sway:-sway),82+i*5);c.stroke()} // claws
+ c.strokeStyle='#b3a487';c.lineWidth=2.6;
+ for(const s of[-1,1])for(let i=0;i<3;i++){c.beginPath();c.moveTo(s*50-(s>0?sway:-sway),58);c.lineTo(s*(45+i*7)-(s>0?sway:-sway),73+i*4);c.stroke()} // claws
  c.fillStyle='#a99c80';c.beginPath();c.ellipse(sway*.4,-88,17,25,sway*.01,0,7);c.fill(); // dim ivory face
  c.strokeStyle='rgba(40,34,24,.6)';c.lineWidth=1.6;c.beginPath();c.moveTo(sway*.4-10,-104);c.lineTo(sway*.4-4,-88);c.lineTo(sway*.4-9,-74);c.moveTo(sway*.4+8,-106);c.lineTo(sway*.4+5,-92);c.stroke(); // cracks
  c.fillStyle='#050608';c.beginPath();c.ellipse(-7+sway*.4,-94,4.6,8,0,0,7);c.ellipse(7+sway*.4,-94,4.6,8,0,0,7);c.fill(); // hollow eyes

@@ -127,10 +127,13 @@ function drawProp(c,x,y,size,kind){
  else if(kind==='valve'){c.fillStyle='#2e3a3a';c.fillRect(-w*.7,-h*.62,w*1.4,h*.16);c.fillStyle='#3d4a4a';c.fillRect(-w*.7,-h*.62,w*1.4,h*.05);c.strokeStyle='#9c4336';c.lineWidth=10;c.beginPath();c.arc(0,-h*.55,w*.34,0,7);c.stroke();
   c.beginPath();c.moveTo(-w*.34,-h*.55);c.lineTo(w*.34,-h*.55);c.moveTo(0,-h*.89);c.lineTo(0,-h*.21);c.stroke();
   c.fillStyle='#2a2f38';c.fillRect(-w*.08,-h*.2,w*.16,h*.2)}
- else if(kind==='window'){c.fillStyle='#23202e';c.fillRect(-w*.48,-h*1.18,w*.96,h*1.18);c.strokeStyle='#3a3648';c.lineWidth=4;c.strokeRect(-w*.48,-h*1.18,w*.96,h*1.18);
-  c.strokeStyle='#a68a53';c.lineWidth=8;c.beginPath();c.arc(0,-h*.72,w*.36,0,7);c.stroke();
-  c.fillStyle='rgba(150,170,220,.35)';c.beginPath();c.arc(0,-h*.72,w*.32,0,7);c.fill();
-  c.strokeStyle='#a68a53';c.lineWidth=5;c.beginPath();c.moveTo(-w*.36,-h*.72);c.lineTo(w*.36,-h*.72);c.moveTo(0,-h*1.08);c.lineTo(0,-h*.36);c.stroke()}
+ else if(kind==='window'){c.fillStyle='rgba(150,175,225,.16)';c.beginPath();c.ellipse(0,-h*.02,w*.62,h*.07,0,0,7);c.fill(); // moonlight spill
+  c.fillStyle='#1c1a26';c.beginPath();c.moveTo(-w*.4,-h*.16);c.lineTo(-w*.4,-h*.78);c.quadraticCurveTo(-w*.4,-h*1.16,0,-h*1.16);c.quadraticCurveTo(w*.4,-h*1.16,w*.4,-h*.78);c.lineTo(w*.4,-h*.16);c.closePath();c.fill();
+  const wg=c.createLinearGradient(0,-h*1.16,0,-h*.16);wg.addColorStop(0,'rgba(190,210,240,.85)');wg.addColorStop(1,'rgba(90,110,160,.55)');
+  c.fillStyle=wg;c.beginPath();c.moveTo(-w*.33,-h*.2);c.lineTo(-w*.33,-h*.78);c.quadraticCurveTo(-w*.33,-h*1.08,0,-h*1.08);c.quadraticCurveTo(w*.33,-h*1.08,w*.33,-h*.78);c.lineTo(w*.33,-h*.2);c.closePath();c.fill();
+  c.fillStyle='#e8f0ff';c.beginPath();c.arc(w*.16,-h*.92,w*.09,0,7);c.fill(); // moon
+  c.strokeStyle='#14121c';c.lineWidth=5;c.beginPath();c.moveTo(0,-h*1.08);c.lineTo(0,-h*.2);c.moveTo(-w*.33,-h*.62);c.lineTo(w*.33,-h*.62);c.moveTo(-w*.33,-h*.4);c.lineTo(w*.33,-h*.4);c.stroke();
+  c.fillStyle='#2c2838';c.fillRect(-w*.46,-h*.18,w*.92,h*.05)} // sill
  else if(kind==='bell'){c.fillStyle='#a47848';c.beginPath();c.moveTo(-w*.34,0);c.quadraticCurveTo(-w*.3,-h*.8,0,-h*.95);c.quadraticCurveTo(w*.3,-h*.8,w*.34,0);c.closePath();c.fill();
   c.fillStyle='#7a5a30';c.fillRect(-w*.38,-h*.06,w*.76,h*.1);
   c.fillStyle='#3d2c18';c.beginPath();c.arc(0,h*.04,w*.09,0,7);c.fill()}
@@ -207,9 +210,9 @@ function draw(){
  c.strokeStyle='#ffe3b0';c.beginPath();c.moveTo(1084+p.x*10,104+p.y*10);
  c.lineTo(1084+(p.x+Math.cos(p.angle)*.8)*10,104+(p.y+Math.sin(p.angle)*.8)*10);c.stroke();
  c.textAlign='right';c.font='700 21px Georgia,serif';c.fillStyle='#ffe3b0';
- c.fillText(hasKey?'PEMBERAT DIPEGANG — KE PINTU':'AMBIL PEMBERAT LONCENG',1256,50);
+ c.fillText(hasKey?'BELL WEIGHT HELD — TO THE DOOR':'TAKE THE BELL WEIGHT',1256,50);
  c.font='15px Georgia,serif';c.fillStyle='#c9b896';
- c.fillText('WASD gerak · mouse lihat · SHIFT lari · F lentera',1256,76);
+ c.fillText('WASD move · mouse look · SHIFT run · F douse lantern',1256,76);
  if(msg){c.textAlign='center';c.font='italic 24px Georgia,serif';
   c.fillStyle='rgba(232,221,196,.94)';c.fillText(msg,640,600)}
  }
@@ -228,15 +231,26 @@ function draw(){
   drawMonster(c,{x:640,y:300},time,.96);
   c.fillStyle='#e8ddc4';c.font='700 84px Georgia,serif';c.fillText('THE WICK IS OUT',640,560);
   c.font='italic 25px Georgia,serif';c.fillStyle='#c9b896';c.fillText('It wears your light now. Click to try again.',640,612)}
- if(state==='escape'){c.fillStyle='#0a1018';c.fillRect(0,0,1280,720);c.textAlign='center';
-  const g=c.createRadialGradient(640,180,20,640,180,520);
-  g.addColorStop(0,'rgba(220,240,255,.45)');g.addColorStop(1,'rgba(220,240,255,0)');
+ if(state==='escape'){const sky=c.createLinearGradient(0,0,0,720);
+  sky.addColorStop(0,'#0d1626');sky.addColorStop(.55,'#33415e');sky.addColorStop(.78,'#c98a5a');sky.addColorStop(1,'#1a1410');
+  c.fillStyle=sky;c.fillRect(0,0,1280,720);c.textAlign='center';
+  const g=c.createRadialGradient(640,545,10,640,545,430);
+  g.addColorStop(0,'rgba(255,205,140,.75)');g.addColorStop(1,'rgba(255,205,140,0)');
   c.fillStyle=g;c.fillRect(0,0,1280,720);
-  c.fillStyle='#eef6ff';c.font='700 84px Georgia,serif';c.fillText('YOU ESCAPED',640,420);
-  c.font='italic 26px Georgia,serif';c.fillStyle='#c9d8e8';
-  c.fillText('Dawn. The manor keeps the dark — and whatever is still hungry in it.',640,478);
-  c.font='21px Georgia,serif';c.fillText('Notes '+notes+'/4 · Oil '+Math.round(oil)+'% · Wick-hearts '+hearts+'/3',640,516);c.fillText('Click to play again',640,552);
-  if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
+  c.fillStyle='#ffe0ae';c.beginPath();c.arc(522,522,30,0,7);c.fill(); // dawn sun
+  c.fillStyle='#0a0d14'; // manor silhouette with belfry
+  c.fillRect(150,470,300,110);c.beginPath();c.moveTo(130,470);c.lineTo(300,400);c.lineTo(470,470);c.closePath();c.fill();
+  c.fillRect(830,470,300,110);c.beginPath();c.moveTo(810,470);c.lineTo(980,400);c.lineTo(1150,470);c.closePath();c.fill();
+  c.fillRect(590,355,100,225);c.beginPath();c.moveTo(572,355);c.lineTo(640,288);c.lineTo(708,355);c.closePath();c.fill();c.fillRect(636,262,8,30);
+  c.fillStyle='rgba(255,178,90,.9)'; // two windows still lit
+  c.fillRect(225,505,16,26);c.fillRect(1035,505,16,26);c.fillRect(626,378,28,46);
+  c.fillStyle='#0d0b09';c.fillRect(0,580,1280,140); // ground
+  c.fillStyle='rgba(255,205,140,.18)';c.beginPath();c.moveTo(600,720);c.lineTo(632,580);c.lineTo(648,580);c.lineTo(690,720);c.closePath();c.fill(); // path
+  c.fillStyle='#eef6ff';c.font='700 84px Georgia,serif';c.fillText('YOU ESCAPED',640,188);
+  c.font='italic 26px Georgia,serif';c.fillStyle='#e8ddc4';
+  c.fillText('Dawn. The manor keeps the dark — and whatever is still hungry in it.',640,242);
+  c.font='21px Georgia,serif';c.fillText('Notes '+notes+'/4 · Oil '+Math.round(oil)+'% · Wick-hearts '+hearts+'/3',640,660);c.fillText('Click to play again',640,694);
+  if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,300)}
 }
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=4.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
