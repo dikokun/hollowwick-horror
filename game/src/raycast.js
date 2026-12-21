@@ -40,7 +40,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  for(let y=356;y>0;y-=4){
   const rowDist=320/(360-y);
   const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
-  let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
+  let fx=p.x+.31+rowDist*(dirX-planeX),fy=p.y+.17+rowDist*(dirY-planeY);
   const shade=Math.max(0,1-rowDist/(lit?4.2:1.3));
   for(let x=0;x<1280;x+=8){
    const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
@@ -55,7 +55,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  for(let y=364;y<720;y+=4){
   const rowDist=320/(y-360);
   const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
-  let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
+  let fx=p.x+.31+rowDist*(dirX-planeX),fy=p.y+.17+rowDist*(dirY-planeY);
   const shade=Math.max(0,1-rowDist/(lit?4.6:1.4));
   for(let x=0;x<1280;x+=8){
    const tx=Math.floor(fx*2),ty=Math.floor(fy*2);

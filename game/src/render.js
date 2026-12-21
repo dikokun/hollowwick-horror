@@ -92,6 +92,7 @@ export function drawMonster(c,m,t,alpha=1){
  c.strokeStyle='#0d0f14';c.lineWidth=13;c.lineCap='round';
  c.beginPath();c.moveTo(-24,-52);c.quadraticCurveTo(-58,-6,-50+sway,58);c.stroke(); // long arms
  c.beginPath();c.moveTo(24,-52);c.quadraticCurveTo(58,-6,50-sway,58);c.stroke();
+ c.strokeStyle='#8d8069';c.lineWidth=5;c.beginPath();c.moveTo(-50+sway,50);c.lineTo(-50+sway,60);c.moveTo(50-sway,50);c.lineTo(50-sway,60);c.stroke(); // wrists
  c.strokeStyle='#b3a487';c.lineWidth=2.6;
  for(const s of[-1,1])for(let i=0;i<3;i++){c.beginPath();c.moveTo(s*50-(s>0?sway:-sway),58);c.lineTo(s*(45+i*7)-(s>0?sway:-sway),73+i*4);c.stroke()} // claws
  c.fillStyle='#a99c80';c.beginPath();c.ellipse(sway*.4,-88,17,25,sway*.01,0,7);c.fill(); // dim ivory face
