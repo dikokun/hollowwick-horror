@@ -20,7 +20,7 @@ function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[]
   if(ch==='N')items.push({x:x+.5,y:y+.5,kind:'note'});
   if(ch==='C')items.push({x:x+.5,y:y+.5,kind:'candle'});
   if(ch==='#'&&(x*7+y*13)%9===0)items.push({x:x+.5,y:y+.5,kind:'sconce'});
-  if(ch==='.'&&(x*11+y*17+i*5)%3===0)items.push({x:x+.5,y:y+.5,kind:['barrel','crate','table','plant','statue','shelf','chair','pew'][(x+y+i)%8]});
+  if(ch==='.'&&(x*11+y*17+i*5)%3===0)items.push({x:x+.5,y:y+.5,kind:['barrel','crate','table','plant','shelf','shelf','chair','pew'][(x+y+i)%8]});
  })});
  msg=map.sub;msgT=4}
 function reset(){hearts=3;oil=100;sanity=100;notes=0;lit=true;loadZone(0);state='play'}
@@ -104,7 +104,7 @@ function drawProp(c,x,y,size,kind){
  else if(kind==='plant'){c.fillStyle='#3d2c18';c.fillRect(-w*.22,-h*.28,w*.44,h*.28);
   c.strokeStyle='#2e5a3a';c.lineWidth=6;c.lineCap='round';
   for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(0,-h*.26);c.quadraticCurveTo(i*w*.22,-h*.7,i*w*.3,-h*(.82-Math.abs(i)*.1));c.stroke()}}
- else if(kind==='statue'){c.fillStyle='#4a4f5a';c.fillRect(-w*.3,-h*.18,w*.6,h*.18);
+ else if(kind==='shelf'){c.fillStyle='#4a4f5a';c.fillRect(-w*.3,-h*.18,w*.6,h*.18);
   c.beginPath();c.ellipse(0,-h*.62,w*.2,h*.34,0,0,7);c.fill();
   c.beginPath();c.arc(0,-h*1.02,w*.14,0,7);c.fill();
   c.fillStyle='#14161c';c.beginPath();c.arc(-w*.05,-h*1.04,3,0,7);c.arc(w*.05,-h*1.04,3,0,7);c.fill()}
@@ -145,7 +145,7 @@ function draw(){
    g.addColorStop(0,'rgba(255,190,100,.5)');g.addColorStop(1,'rgba(255,190,100,0)');
    c.fillStyle=g;c.beginPath();c.arc(x,y-size*.55,size*.55,0,7);c.fill();
    c.fillStyle='#ffb25a';c.beginPath();c.ellipse(x,y-size*.55,size*.035,size*.07,0,0,7);c.fill()});
-  else if(['barrel','crate','table','plant','statue','shelf','chair','pew'].includes(sp.kind))
+  else if(['barrel','crate','table','plant','shelf','shelf','chair','pew'].includes(sp.kind))
    drawSprite(c,p,sp,zbuf,(x,y,size)=>drawProp(c,x,y,size,sp.kind));
   else drawSprite(c,p,sp,zbuf,(x,y,size)=>drawPickup(c,x,y-size*.3,sp.kind,time));
  }
