@@ -19,6 +19,7 @@ function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[]
   if(ch==='O')items.push({x:x+.5,y:y+.5,kind:'oil'});
   if(ch==='N')items.push({x:x+.5,y:y+.5,kind:'note'});
   if(ch==='C')items.push({x:x+.5,y:y+.5,kind:'candle'});
+  if(ch==='#'&&(x*7+y*13)%9===0)items.push({x:x+.5,y:y+.5,kind:'sconce'});
  })});
  msg=map.sub;msgT=4}
 function reset(){hearts=3;oil=100;sanity=100;notes=0;lit=true;loadZone(0);state='play'}
@@ -110,6 +111,11 @@ function draw(){
    const g=c.createRadialGradient(x,y-size*.3,4,x,y-size*.3,size*.7);
    g.addColorStop(0,'rgba(255,200,110,.4)');g.addColorStop(1,'rgba(255,200,110,0)');
    c.fillStyle=g;c.beginPath();c.arc(x,y-size*.3,size*.7,0,7);c.fill()});
+  else if(sp.kind==='sconce')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
+   const g=c.createRadialGradient(x,y-size*.55,4,x,y-size*.55,size*.55);
+   g.addColorStop(0,'rgba(255,190,100,.5)');g.addColorStop(1,'rgba(255,190,100,0)');
+   c.fillStyle=g;c.beginPath();c.arc(x,y-size*.55,size*.55,0,7);c.fill();
+   c.fillStyle='#ffb25a';c.beginPath();c.ellipse(x,y-size*.55,size*.035,size*.07,0,0,7);c.fill()});
   else drawSprite(c,p,sp,zbuf,(x,y,size)=>drawPickup(c,x,y-size*.3,sp.kind,time));
  }
  c.restore();
@@ -127,6 +133,8 @@ function draw(){
  bar(42,640,240,oil,oil>25?'#ffb25a':'#c23a3a','LANTERN OIL');
  bar(42,692,240,sanity,'#9a7fd4','SANITY');
  bar(998,640,240,stamina,'#7fa88b','STAMINA');
+ c.textAlign='left';c.font='700 20px Georgia,serif';c.fillStyle=hearts===1?'#ff6a5a':'#e8ddc4';
+ c.fillText(Math.round(62+Math.max(0,1-Math.hypot(p.x-monster.x,p.y-monster.y)/8)*86)+' BPM',42,612);
  // minimap
  c.fillStyle='rgba(5,6,10,.7)';c.fillRect(1076,22,180,132);
  c.strokeStyle='rgba(255,178,90,.4)';c.strokeRect(1076,22,180,132);
