@@ -20,7 +20,7 @@ function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[]
   if(ch==='N')items.push({x:x+.5,y:y+.5,kind:'note'});
   if(ch==='C')items.push({x:x+.5,y:y+.5,kind:'candle'});
   if(ch==='#'&&(x*7+y*13)%9===0)items.push({x:x+.5,y:y+.5,kind:'sconce'});
-  if(ch==='.'&&(x*11+y*17+i*5)%4===0)items.push({x:x+.5,y:y+.5,kind:['barrel','crate','table','plant','statue','shelf','chair','pew'][(x+y+i)%8]});
+  if(ch==='.'&&(x*11+y*17+i*5)%3===0)items.push({x:x+.5,y:y+.5,kind:['barrel','crate','table','plant','statue','shelf','chair','pew'][(x+y+i)%8]});
  })});
  msg=map.sub;msgT=4}
 function reset(){hearts=3;oil=100;sanity=100;notes=0;lit=true;loadZone(0);state='play'}
