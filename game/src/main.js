@@ -64,7 +64,7 @@ function update(dt){
  if(sanity<=0){hearts--;sanity=55;sting();trauma=1;msg='Your mind slipped. It heard.';msgT=3;monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4;
   if(hearts<=0)state='dead'}
  // monster: drift / suspicion / hunt; light and noise attract, dousing hides
- const senses=los(map,monster.x,monster.y,p.x,p.y)&&((lit&&md<(nearCandle?3.2:6.5))||md<(running?3.2:1.4));
+ const senses=(los(map,monster.x,monster.y,p.x,p.y)&&((lit&&md<(nearCandle?3.2:6.5))||md<1.4))||(running&&md<3.2);
  if(senses){monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4}
  else if(monster.state==='hunt'){monster.seen-=dt;if(monster.seen<=0)monster.state='suspicion'}
  let ms=(monster.state==='hunt'?2.25:monster.state==='suspicion'?1.35:.65)*(1+zone*.07);
