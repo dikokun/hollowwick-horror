@@ -61,11 +61,11 @@ function update(dt){
  const md=Math.hypot(p.x-monster.x,p.y-monster.y);
  const looking=los(map,p.x,p.y,monster.x,monster.y)&&md<6&&Math.abs(((Math.atan2(monster.y-p.y,monster.x-p.x)-p.angle+Math.PI*3)%(Math.PI*2))-Math.PI)<.5;
  sanity=Math.max(0,Math.min(100,sanity+dt*(nearCandle?14:looking?-9:lit?-1.2:-4)));
- if(sanity<=0){hearts--;sanity=55;sting();trauma=1;msg='Your mind slipped. It heard.';msgT=3;monster.state='hunt';monster.tx=p.x;monster.ty=p.y;
+ if(sanity<=0){hearts--;sanity=55;sting();trauma=1;msg='Your mind slipped. It heard.';msgT=3;monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4;
   if(hearts<=0)state='dead'}
  // monster: drift / suspicion / hunt; light and noise attract, dousing hides
  const senses=los(map,monster.x,monster.y,p.x,p.y)&&((lit&&md<6.5)||md<(running?3.2:1.4))&&!nearCandle;
- if(senses){monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4}
+ if(senses){monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4;monster.seen=2.4}
  else if(monster.state==='hunt'){monster.seen-=dt;if(monster.seen<=0)monster.state='suspicion'}
  let ms=(monster.state==='hunt'?2.25:monster.state==='suspicion'?1.35:.65)*(1+zone*.07);
  if(monster.state==='drift'){monster.timer-=dt;
@@ -73,7 +73,7 @@ function update(dt){
    monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8}}
  const mdx=monster.tx-monster.x,mdy=monster.ty-monster.y,mdl=Math.hypot(mdx,mdy);
  if(mdl>.15){const mx=monster.x,my=monster.y;moveEntity(monster,mdx/mdl*ms*dt,mdy/mdl*ms*dt,map,.3);
-   if(items.some(it=>['barrel','crate','table','shelf','pew','chair'].includes(it.kind)&&Math.hypot(monster.x-it.x,monster.y-it.y)<.45)){monster.x=mx;monster.y=my}}
+   if(items.some(it=>['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'].includes(it.kind)&&Math.hypot(monster.x-it.x,monster.y-it.y)<.45)){monster.x=mx;monster.y=my}}
  else if(monster.state==='suspicion')monster.state='drift';
  heartbeat(Math.max(0,1-md/8),dt);
  if(md<.62){hearts--;sting();trauma=1;monster.state='drift';
@@ -83,7 +83,7 @@ function update(dt){
   it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
   else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the lantern and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
-  else{hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Pemberat lonceng. Ke pintu, cepat.'}
+  else{hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Bell weight held. To the door, fast.'}
   msgT=3.4}}
  // exit door cell
  const doorY=MAPS[zone].rows.length-1;
@@ -229,7 +229,7 @@ function draw(){
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=1.5;p.y=9.5;p.angle=-.12;monster.x=6.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
  if(shot==='2'){loadZone(1);p.x=5.5;p.y=8.5;p.angle=-.35;monster.x=11.5;monster.y=6.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
- if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Pemberat lonceng. Ke pintu, cepat.'}
+ if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Bell weight held. To the door, fast.'}
  if(shot==='4'){loadZone(4);items=[];state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
 }else{loadZone(0);let last=performance.now();
