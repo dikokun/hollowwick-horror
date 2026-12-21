@@ -80,7 +80,7 @@ function draw(){
 // Deterministic screenshot scenes (?shot=1..4): real renders of the game's own code.
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=300;p.y=430;p.angle=-.25;monster.x=700;monster.y=350;oil=82;msg='It is standing where the light ends.'}
- if(shot==='2'){loadZone(1);p.x=470;p.y=470;p.angle=-1.1;monster.x=760;monster.y=250;oil=24;hearts=2;msg='Oil is almost gone. It can smell the flame.'}
+ if(shot==='2'){loadZone(1);p.x=470;p.y=470;p.angle=-1.1;monster.x=760;monster.y=250;oil=38;hearts=2;msg='Oil is almost gone. It can smell the flame.'}
  if(shot==='3'){loadZone(2);p.x=640;p.y=520;p.angle=-Math.PI/2;monster.x=640;monster.y=300;oil=64;hasKey=true;msg='The brass key. The door, quickly.'}
  if(shot==='4'){loadZone(4);state='escape';p.x=300;p.y=560;p.angle=-Math.PI/2;monster.x=430;monster.y=430;oil=38}
  if(shot==='4')msg='';msgT=99;draw();
