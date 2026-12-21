@@ -91,7 +91,7 @@ function update(dt){
  if(md<.62&&hitT<=0){hearts--;hitT=1.5;sting();trauma=1;monster.state='drift';
   monster.tx=1.5;monster.ty=1.5;monster.timer=4;
   if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
- for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
+ for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&!(it.kind==='oil'&&oil>92)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
   it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
   else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the lantern and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
