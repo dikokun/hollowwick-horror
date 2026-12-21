@@ -36,6 +36,7 @@ export function drawRoom(c,z,t){
 export function drawPickup(c,x,y,kind,t,scale=1){
  const bob=Math.sin(t*3+x)*4*scale;c.save();c.translate(x,y+bob);c.scale(scale,scale);
  if(kind==='oil'){c.fillStyle='#7a4a1e';c.fillRect(-13,-18,26,36);c.fillStyle=PAL.amber;c.fillRect(-13,-18,26,9);c.fillStyle=PAL.core;c.beginPath();c.ellipse(0,2,6,10,0,0,7);c.fill()}
+ else if(kind==='candle'){c.fillStyle='#2a2118';c.fillRect(-16,14,32,6);c.fillStyle='#e8ddc4';c.fillRect(-8,-14,16,30);c.fillStyle='#c9b896';c.fillRect(-8,-14,5,30);const f=1+Math.sin(t*11+x)*.15;c.fillStyle='#ffb25a';c.beginPath();c.ellipse(0,-24,6*f,12*f,0,0,7);c.fill();c.fillStyle='#fff3d0';c.beginPath();c.ellipse(0,-21,3*f,7*f,0,0,7);c.fill()}
  else if(kind==='note'){c.fillStyle='#e8ddc4';c.fillRect(-14,-18,28,36);c.fillStyle='#8e2b2b';c.fillRect(-14,-18,28,7);c.strokeStyle='#5a4a33';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-9,-4+i*7);c.lineTo(9,-4+i*7);c.stroke()}}
  else{c.strokeStyle='#e8c96a';c.lineWidth=6;c.beginPath();c.arc(-12,0,13,0,7);c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(34,0);c.moveTo(24,0);c.lineTo(24,12);c.moveTo(34,0);c.lineTo(34,15);c.stroke()}
  c.restore();

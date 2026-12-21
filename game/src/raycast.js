@@ -34,11 +34,26 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  c.fillStyle=g;c.fillRect(0,0,1280,360);
  g=c.createLinearGradient(0,360,0,720);g.addColorStop(0,'#1c130b');g.addColorStop(1,'#050302');
  c.fillStyle=g;c.fillRect(0,360,1280,360);
- // floor casting: boards move with the player, anchored to the walls
  const dirX=Math.cos(p.angle),dirY=Math.sin(p.angle);
  const planeX=-dirY*.66,planeY=dirX*.66;
+ // ceiling casting: dark planks and beams move with the player, closing the room
+ for(let y=356;y>0;y-=4){
+  const rowDist=320/(360-y);
+  const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
+  let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
+  const shade=Math.max(0,1-rowDist/(lit?4.2:1.3));
+  for(let x=0;x<1280;x+=16){
+   const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
+   const beam=(ty%4===0)?.45:((tx+ty)%2===0)?.8:.62;
+   const v=Math.floor(46*shade*beam);
+   c.fillStyle=`rgb(${v+6},${Math.floor(v*.72)+4},${Math.floor(v*.48)+3})`;
+   c.fillRect(x,y-4,16,4);
+   fx+=stepX*16;fy+=stepY*16;
+  }
+ }
+ // floor casting: boards move with the player, anchored to the walls
  for(let y=364;y<720;y+=4){
-  const rowDist=280/(y-360);
+  const rowDist=320/(y-360);
   const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
   let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
   const shade=Math.max(0,1-rowDist/(lit?4.6:1.4));
@@ -48,6 +63,22 @@ export function drawScene(c,map,p,tex,lit,oil,t){
    const v=Math.floor(58*shade*board);
    c.fillStyle=`rgb(${v+8},${Math.floor(v*.72)+5},${Math.floor(v*.45)+3})`;
    c.fillRect(x,y,16,4);
+   fx+=stepX*16;fy+=stepY*16;
+  }
+ }
+ // ceiling casting: dark planks and beams, so rooms read as interiors, not open sky
+ for(let y=356;y>=0;y-=4){
+  const rowDist=280/(360-y);
+  const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
+  let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
+  const shade=Math.max(0,1-rowDist/(lit?4.2:1.3));
+  for(let x=0;x<1280;x+=16){
+   const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
+   const beam=(ty%4===0)?.45:1;
+   const plank=((tx+ty)%2===0)?1:.82;
+   const v=Math.floor(44*shade*beam*plank);
+   c.fillStyle=`rgb(${v+6},${Math.floor(v*.74)+4},${Math.floor(v*.5)+3})`;
+   c.fillRect(x,y-4,16,4);
    fx+=stepX*16;fy+=stepY*16;
   }
  }
@@ -62,7 +93,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
   const ang=p.angle-fov/2+fov*i/cols;
   const r=castRay(map,p.x,p.y,ang);
   const corr=r.dist*Math.cos(ang-p.angle);zbuf.push(corr);
-  const h=Math.min(1400,560/corr),y0=360-h/2;
+  const h=Math.min(1600,640/corr),y0=360-h/2;
   const sx=Math.floor(r.wallX*124);
   c.drawImage(tex,sx,0,4,128,i*colW,y0,colW+1,h);
   const shade=Math.min(.88,corr/reach)+(r.side?.12:0);
@@ -80,11 +111,11 @@ export function drawSprite(c,p,obj,zbuf,drawFn){
  const screenX=640+Math.tan(rel)/Math.tan(.575)*640;
  const col=Math.max(0,Math.min(319,Math.floor(screenX/4)));
  if(zbuf[col]<dist-.35)return; // occluded by wall
- const size=560/dist;
+ const size=640/dist;
  drawFn(screenX,360+size*.5,size,dist);
 }
 export function drawLantern(c,lit,t,bob){
- c.save();c.translate(1085,632+bob);c.scale(.8,.8);c.rotate(Math.sin(t*1.8)*.03);
+ c.save();c.translate(1085,598+bob);c.scale(.8,.8);c.rotate(Math.sin(t*1.8)*.03);
  c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(0,118,120,20,0,0,7);c.fill();
  c.strokeStyle='#2a2f38';c.lineWidth=13;c.beginPath();c.arc(0,-88,52,Math.PI,0);c.stroke(); // handle
  c.fillStyle='#171c26';c.fillRect(-58,-92,116,20); // cap

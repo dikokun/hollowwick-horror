@@ -166,7 +166,7 @@ function draw(){
    c.save();c.translate(x,y-size*.62);c.scale(size/230,size/230);
    drawMonster(c,{x:0,y:0},time,Math.min(1,2.2/Math.max(1,size/160)));c.restore()});
   else if(sp.kind==='candle')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
-   drawPickup(c,x,y-size*.28,'oil',time);
+   drawPickup(c,x,y-size*.28,'candle',time,Math.max(.5,Math.min(1.5,size/260)));
    const g=c.createRadialGradient(x,y-size*.3,4,x,y-size*.3,size*.7);
    g.addColorStop(0,'rgba(255,200,110,.4)');g.addColorStop(1,'rgba(255,200,110,0)');
    c.fillStyle=g;c.beginPath();c.arc(x,y-size*.3,size*.7,0,7);c.fill()});
@@ -185,7 +185,7 @@ function draw(){
  if(sanity<35&&state==='play'){c.fillStyle=`rgba(90,10,20,${.16+Math.sin(time*5)*.07})`;c.fillRect(0,0,1280,720)}
  if(state==='play'){
  // HUD
- c.textAlign='left';c.fillStyle='rgba(5,6,10,.66)';c.fillRect(24,22,372,92);
+ c.textAlign='left';c.fillStyle='rgba(5,6,10,.9)';c.fillRect(24,22,372,92);
  c.strokeStyle='rgba(255,178,90,.4)';c.lineWidth=2;c.strokeRect(24,22,372,92);
  c.fillStyle='#ffe3b0';c.font='700 27px Georgia,serif';c.fillText('HOLLOWWICK',42,58);
  c.font='16px Georgia,serif';c.fillStyle='#c9b896';
