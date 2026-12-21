@@ -118,10 +118,10 @@ export function drawLantern(c,lit,t,bob){
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
 
- // forearm from bottom edge, fist gripping handle top
- c.strokeStyle='#c9a582';c.lineWidth=72;c.lineCap='round';
- c.beginPath();c.moveTo(300,560);c.quadraticCurveTo(150,180,18,-96);c.stroke();
- c.fillStyle='#dcb98f';c.beginPath();c.ellipse(0,-108,36,24,0,0,7);c.fill();
+ // model design: sleeve broad at edge tapered, wrist narrower, cuff overlaps wrist
+ c.fillStyle='#222522';c.beginPath();c.moveTo(190,560);c.quadraticCurveTo(120,300,28,60);c.lineTo(110,10);c.quadraticCurveTo(190,260,330,470);c.lineTo(330,560);c.closePath();c.fill();
+ c.fillStyle='#805b48';c.beginPath();c.moveTo(36,60);c.lineTo(18,-10);c.quadraticCurveTo(-30,-30,-34,-78);c.quadraticCurveTo(-20,-112,22,-110);c.quadraticCurveTo(58,-96,52,-40);c.lineTo(104,20);c.closePath();c.fill();
+ c.fillStyle='#171b19';c.beginPath();c.moveTo(24,52);c.lineTo(104,8);c.lineTo(122,34);c.lineTo(42,80);c.closePath();c.fill();
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();
