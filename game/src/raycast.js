@@ -37,10 +37,23 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  // ceiling beams
  c.fillStyle='rgba(30,20,12,.85)';
  for(let i=0;i<5;i++){const y=40+i*i*9;c.fillRect(0,y,1280,7+i*2)}
- // floor boards perspective lines
- c.strokeStyle='rgba(255,210,150,.07)';c.lineWidth=2;
- for(let i=-8;i<=8;i++){c.beginPath();c.moveTo(640+i*36,360);c.lineTo(640+i*220,720);c.stroke()}
- for(let i=1;i<9;i++){const y=360+Math.pow(i/9,2.2)*360;c.strokeStyle=`rgba(0,0,0,${.12+i*.05})`;c.beginPath();c.moveTo(0,y);c.lineTo(1280,y);c.stroke()}
+ // floor casting: boards move with the player, anchored to the walls
+ const dirX=Math.cos(p.angle),dirY=Math.sin(p.angle);
+ const planeX=-dirY*.66,planeY=dirX*.66;
+ for(let y=364;y<720;y+=4){
+  const rowDist=280/(y-360);
+  const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
+  let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
+  const shade=Math.max(0,1-rowDist/(lit?4.6:1.4));
+  for(let x=0;x<1280;x+=16){
+   const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
+   const board=((tx+ty)%2===0)?1:.72;
+   const v=Math.floor(58*shade*board);
+   c.fillStyle=`rgb(${v+8},${Math.floor(v*.72)+5},${Math.floor(v*.45)+3})`;
+   c.fillRect(x,y,16,4);
+   fx+=stepX*16;fy+=stepY*16;
+  }
+ }
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
  const reach=(lit?1.9+oil*.032:0.55)*flick;
@@ -65,7 +78,7 @@ export function drawSprite(c,p,obj,zbuf,drawFn){
  if(Math.abs(rel)>1.0||dist<.25)return;
  const screenX=640+Math.tan(rel)/Math.tan(.575)*640;
  const col=Math.max(0,Math.min(319,Math.floor(screenX/4)));
- if(zbuf[col]<dist-.15)return; // occluded by wall
+ if(zbuf[col]<dist-.35)return; // occluded by wall
  const size=560/dist;
  drawFn(screenX,360+size*.5,size,dist);
 }
