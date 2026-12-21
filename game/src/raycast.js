@@ -32,14 +32,15 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  // ceiling and floor with gradient depth
  let g=c.createLinearGradient(0,0,0,360);g.addColorStop(0,'#05060a');g.addColorStop(1,'#1a1410');
  c.fillStyle=g;c.fillRect(0,0,1280,360);
- g=c.createLinearGradient(0,360,0,720);g.addColorStop(0,'#241a12');g.addColorStop(1,'#0a0705');
+ g=c.createLinearGradient(0,360,0,720);g.addColorStop(0,'#3a2a1a');g.addColorStop(1,'#120c07');
  c.fillStyle=g;c.fillRect(0,360,1280,360);
  // ceiling beams
  c.fillStyle='rgba(30,20,12,.85)';
  for(let i=0;i<5;i++){const y=40+i*i*9;c.fillRect(0,y,1280,7+i*2)}
  // floor boards perspective lines
- c.strokeStyle='rgba(255,210,150,.06)';c.lineWidth=2;
+ c.strokeStyle='rgba(255,210,150,.16)';c.lineWidth=2;
  for(let i=-8;i<=8;i++){c.beginPath();c.moveTo(640+i*36,360);c.lineTo(640+i*220,720);c.stroke()}
+ for(let i=1;i<9;i++){const y=360+Math.pow(i/9,2.2)*360;c.strokeStyle=`rgba(0,0,0,${.12+i*.05})`;c.beginPath();c.moveTo(0,y);c.lineTo(1280,y);c.stroke()}
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
  const reach=(lit?3.2+oil*.055:1.15)*flick;
