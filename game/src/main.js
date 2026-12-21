@@ -14,6 +14,7 @@ function solid(map,x,y){const ch=cellAt(map,x,y);return ch==='#'||ch==='D'}
 function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[];hasKey=false;
  map.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
   if(ch==='P'){p.x=x+.5;p.y=y+.5;p.angle=0}
+  if(x===8&&y===5)items.push({x:8.5,y:5.5,kind:['counter','valve','window','glass','bell'][i]});
   if(ch==='M'){monster.x=x+.5;monster.y=y+.5;monster.state='drift'}
   if(ch==='K')items.push({x:x+.5,y:y+.5,kind:'key'});
   if(ch==='O')items.push({x:x+.5,y:y+.5,kind:'oil'});
@@ -80,7 +81,7 @@ function update(dt){
   it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
   else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the lantern and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
-  else{hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='The brass key. The door, quickly.'}
+  else{hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Pemberat lonceng. Ke pintu, cepat.'}
   msgT=3.4}}
  // exit door cell
  const doorY=MAPS[zone].rows.length-1;
@@ -104,14 +105,25 @@ function drawProp(c,x,y,size,kind){
  else if(kind==='plant'){c.fillStyle='#3d2c18';c.fillRect(-w*.22,-h*.28,w*.44,h*.28);
   c.strokeStyle='#2e5a3a';c.lineWidth=6;c.lineCap='round';
   for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(0,-h*.26);c.quadraticCurveTo(i*w*.22,-h*.7,i*w*.3,-h*(.82-Math.abs(i)*.1));c.stroke()}}
- else if(kind==='shelf'){c.fillStyle='#4a4f5a';c.fillRect(-w*.3,-h*.18,w*.6,h*.18);
-  c.beginPath();c.ellipse(0,-h*.62,w*.2,h*.34,0,0,7);c.fill();
-  c.beginPath();c.arc(0,-h*1.02,w*.14,0,7);c.fill();
-  c.fillStyle='#14161c';c.beginPath();c.arc(-w*.05,-h*1.04,3,0,7);c.arc(w*.05,-h*1.04,3,0,7);c.fill()}
  else if(kind==='shelf'){c.fillStyle='#3d2c18';c.fillRect(-w*.5,-h,w,h);
   const cols=['#7a3a3a','#3a5a7a','#7a6a3a','#3a7a4a','#5a3a7a'];
   for(let r=0;r<3;r++)for(let b=0;b<5;b++){c.fillStyle=cols[(r*5+b)%5];
    c.fillRect(-w*.44+b*w*.18,-h*.92+r*h*.3,w*.13,h*.24)}}
+ else if(kind==='valve'){c.strokeStyle='#9c4336';c.lineWidth=10;c.beginPath();c.arc(0,-h*.55,w*.34,0,7);c.stroke();
+  c.beginPath();c.moveTo(-w*.34,-h*.55);c.lineTo(w*.34,-h*.55);c.moveTo(0,-h*.89);c.lineTo(0,-h*.21);c.stroke();
+  c.fillStyle='#2a2f38';c.fillRect(-w*.08,-h*.2,w*.16,h*.2)}
+ else if(kind==='window'){c.strokeStyle='#a68a53';c.lineWidth=8;c.beginPath();c.arc(0,-h*.72,w*.36,0,7);c.stroke();
+  c.fillStyle='rgba(150,170,220,.35)';c.beginPath();c.arc(0,-h*.72,w*.32,0,7);c.fill();
+  c.strokeStyle='#a68a53';c.lineWidth=5;c.beginPath();c.moveTo(-w*.36,-h*.72);c.lineTo(w*.36,-h*.72);c.moveTo(0,-h*1.08);c.lineTo(0,-h*.36);c.stroke()}
+ else if(kind==='bell'){c.fillStyle='#a47848';c.beginPath();c.moveTo(-w*.34,0);c.quadraticCurveTo(-w*.3,-h*.8,0,-h*.95);c.quadraticCurveTo(w*.3,-h*.8,w*.34,0);c.closePath();c.fill();
+  c.fillStyle='#7a5a30';c.fillRect(-w*.38,-h*.06,w*.76,h*.1);
+  c.fillStyle='#3d2c18';c.beginPath();c.arc(0,h*.04,w*.09,0,7);c.fill()}
+ else if(kind==='glass'){c.strokeStyle='rgba(170,220,190,.75)';c.lineWidth=5;
+  for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*w*.24,0);c.lineTo(i*w*.24+w*.3,-h);c.stroke()}
+  c.fillStyle='rgba(120,190,150,.18)';c.fillRect(-w*.55,-h,w*1.1,h)}
+ else if(kind==='counter'){c.fillStyle='#4a3520';c.fillRect(-w*.6,-h*.5,w*1.2,h*.5);
+  c.fillStyle='#6e4f30';c.fillRect(-w*.65,-h*.58,w*1.3,h*.12);
+  c.fillStyle='#c9a24a';for(let i=0;i<4;i++)c.fillRect(-w*.45+i*w*.28,-h*.4,w*.16,h*.22)}
  else{c.fillStyle='#4a3520';c.fillRect(-w*.3,-h*.55,w*.6,h*.1);
   c.fillRect(-w*.3,-h*.95,w*.09,h*.95);c.fillRect(w*.21,-h*.95,w*.09,h*.5);
   c.fillRect(-w*.28,-h*.45,w*.08,h*.45);c.fillRect(w*.2,-h*.45,w*.08,h*.45)}
@@ -167,19 +179,10 @@ function draw(){
  bar(700,692,240,stamina,'#7fa88b','STAMINA');
  c.textAlign='left';c.font='700 20px Georgia,serif';c.fillStyle=hearts===1?'#ff6a5a':'#e8ddc4';
  c.fillText(Math.round(62+Math.max(0,1-Math.hypot(p.x-monster.x,p.y-monster.y)/8)*86)+' BPM',42,612);
- // minimap
- c.fillStyle='rgba(5,6,10,.7)';c.fillRect(1076,22,180,132);
- c.strokeStyle='rgba(255,178,90,.4)';c.strokeRect(1076,22,180,132);
- map.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
-  if(ch==='#'){c.fillStyle='#3a4356';c.fillRect(1084+x*10,30+y*10,9,9)}
-  if(ch==='D'){c.fillStyle='#ffb25a';c.fillRect(1084+x*10,30+y*10,9,9)}})});
- c.fillStyle='#ffe3b0';c.beginPath();c.arc(1084+p.x*10,30+p.y*10,4,0,7);c.fill();
- c.strokeStyle='#ffe3b0';c.beginPath();c.moveTo(1084+p.x*10,30+p.y*10);
- c.lineTo(1084+(p.x+Math.cos(p.angle)*.8)*10,30+(p.y+Math.sin(p.angle)*.8)*10);c.stroke();
  c.textAlign='right';c.font='700 21px Georgia,serif';c.fillStyle='#ffe3b0';
- c.fillText(hasKey?'KEY HELD — REACH THE DOOR':'FIND THE BRASS KEY',1058,50);
+ c.fillText(hasKey?'PEMBERAT DIPEGANG — KE PINTU':'AMBIL PEMBERAT LONCENG',1256,50);
  c.font='15px Georgia,serif';c.fillStyle='#c9b896';
- c.fillText('WASD move · mouse look · SHIFT run · F douse lantern',1058,76);
+ c.fillText('WASD gerak · mouse lihat · SHIFT lari · F lentera',1256,76);
  if(msg){c.textAlign='center';c.font='italic 24px Georgia,serif';
   c.fillStyle='rgba(232,221,196,.94)';c.fillText(msg,640,600)}
  }
@@ -211,7 +214,7 @@ function draw(){
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=8.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
  if(shot==='2'){loadZone(1);p.x=1.5;p.y=9.5;p.angle=-.15;monster.x=8.5;monster.y=9.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
- if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='The brass key. The door, quickly.'}
+ if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Pemberat lonceng. Ke pintu, cepat.'}
  if(shot==='4'){loadZone(4);state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
 }else{loadZone(0);let last=performance.now();

@@ -1,6 +1,6 @@
 // Five zones as grid maps: # wall, D exit door, K key, O oil, N note, C candle safe-zone, M monster, P player.
 export const MAPS=[
-{name:'THE FOYER',sub:'It learned your name from the guest book.',wall:[58,44,52],rows:[
+{name:'THE FOYER',sub:'It learned your name from the guest book.',wall:[139,101,74],rows:[
 '################',
 '#P....#....O...#',
 '#.....#........#',
@@ -12,7 +12,7 @@ export const MAPS=[
 '#..............#',
 '#....N....C....#',
 '#######D########']},
-{name:'THE CELLAR',sub:'The water remembers every footstep.',wall:[34,52,66],rows:[
+{name:'THE CELLAR',sub:'The water remembers every footstep.',wall:[83,112,107],rows:[
 '################',
 '#P..#......#O..#',
 '#...#..##..#...#',
@@ -24,7 +24,7 @@ export const MAPS=[
 '#O...#.....C...#',
 '#....N.........#',
 '#######D########']},
-{name:'THE CHAPEL',sub:'Do not answer when the pews whisper.',wall:[66,40,58],rows:[
+{name:'THE CHAPEL',sub:'Do not answer when the pews whisper.',wall:[85,84,107],rows:[
 '################',
 '#..C....##...C.#',
 '#.......##.....#',
@@ -36,7 +36,7 @@ export const MAPS=[
 '#..O....##...O.#',
 '#P......##.....#',
 '#######D########']},
-{name:'THE GREENHOUSE',sub:'Moonlight shows it. Moonlight shows you.',wall:[36,64,48],rows:[
+{name:'THE GREENHOUSE',sub:'Moonlight shows it. Moonlight shows you.',wall:[68,99,79],rows:[
 '################',
 '#P....#....O...#',
 '#..##.#.####...#',
@@ -48,7 +48,7 @@ export const MAPS=[
 '#O..C...#..#K#.#',
 '#....N.....#...#',
 '#######D########']},
-{name:'THE BELFRY',sub:'Ring nothing. Climb. Leave.',wall:[72,54,84],rows:[
+{name:'THE BELFRY',sub:'Ring nothing. Climb. Leave.',wall:[77,100,123],rows:[
 '################',
 '#K....#....C...#',
 '#.....#........#',
