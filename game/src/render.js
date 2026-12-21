@@ -41,15 +41,45 @@ export function drawPickup(c,x,y,kind,t){
  const g=c.createRadialGradient(x,y,2,x,y,66);g.addColorStop(0,'rgba(255,190,100,.4)');g.addColorStop(1,'rgba(255,190,100,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,66,0,7);c.fill();
 }
 export function drawPlayer(c,p,t){
- c.save();c.translate(p.x,p.y);c.rotate(p.angle);
- c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(0,14,24,10,0,0,7);c.fill();
- c.fillStyle='#243044';c.beginPath();c.ellipse(0,0,19,24,0,0,7);c.fill(); // coat
- c.fillStyle='#c9a582';c.beginPath();c.arc(2,0,12,0,7);c.fill(); // head
- c.fillStyle='#141a24';c.beginPath();c.arc(-2,0,12,Math.PI*.6,Math.PI*1.4);c.fill(); // hair back
- c.strokeStyle='#243044';c.lineWidth=11;c.lineCap='round';c.beginPath();c.moveTo(8,10);c.lineTo(34,16);c.stroke(); // arm to torch
- c.fillStyle='#5a3d1e';c.fillRect(32,10,20,7); // torch handle
- const f=1+Math.sin(t*13)*.22;c.fillStyle=PAL.amber;c.beginPath();c.ellipse(60,13,15*f,10*f,0,0,7);c.fill();
- c.fillStyle=PAL.core;c.beginPath();c.ellipse(58,13,8*f,5.5*f,0,0,7);c.fill();
+ // Upright 3/4 figure (readable in screenshots), flips with aim direction.
+ const dir=Math.cos(p.angle)>=0?1:-1,step=Math.sin(t*9)*6,bob=Math.abs(Math.sin(t*9))*2;
+ c.save();c.translate(p.x,p.y);c.scale(dir*1.55,1.55);
+ c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.ellipse(0,26,22,7,0,0,7);c.fill();
+ // legs and boots
+ c.strokeStyle='#1a2233';c.lineWidth=8;c.lineCap='round';
+ c.beginPath();c.moveTo(-4,8);c.lineTo(-6+step,24);c.stroke();
+ c.beginPath();c.moveTo(5,8);c.lineTo(7-step,24);c.stroke();
+ c.fillStyle='#100c08';c.beginPath();c.ellipse(-4+step,26,7,3.4,0,0,7);c.ellipse(9-step,26,7,3.4,0,0,7);c.fill();
+ // long coat with tails
+ c.fillStyle='#1f2c47';c.beginPath();c.moveTo(-13,-16-bob);c.quadraticCurveTo(-18,10,-15,22);c.quadraticCurveTo(-7,16,-2,22);c.quadraticCurveTo(3,15,9,21);c.quadraticCurveTo(14,8,12,-16-bob);c.quadraticCurveTo(0,-22-bob,-13,-16-bob);c.fill();
+ c.fillStyle='#2a3d63';c.beginPath();c.moveTo(-9,-17-bob);c.quadraticCurveTo(-11,6,-8,18);c.quadraticCurveTo(0,13,7,18);c.quadraticCurveTo(10,4,8,-17-bob);c.quadraticCurveTo(0,-21-bob,-9,-17-bob);c.fill();
+ c.strokeStyle='#c9a24a';c.lineWidth=1.8;c.beginPath();c.moveTo(8,-15-bob);c.quadraticCurveTo(10,2,7,17);c.stroke();
+ c.fillStyle='#e8c96a';for(let i=0;i<3;i++){c.beginPath();c.arc(4,-10+i*8-bob,1.7,0,7);c.fill()} // buttons
+ c.fillStyle='#5a3d1e';c.fillRect(-10,-2-bob,20,5);c.fillStyle='#c9a24a';c.fillRect(-3,-2-bob,6,5); // belt
+ // left arm swinging
+ c.strokeStyle='#24365a';c.lineWidth=7;c.beginPath();c.moveTo(-10,-13-bob);c.quadraticCurveTo(-17,-2,-15+step*.7,8);c.stroke();
+ c.fillStyle='#d9b28c';c.beginPath();c.arc(-15+step*.7,10,4,0,7);c.fill();
+ // scarf
+ c.fillStyle='#8e2b2b';c.beginPath();c.ellipse(1,-19-bob,10,5.4,0,0,7);c.fill();
+ c.fillStyle='#a83a3a';c.beginPath();c.moveTo(-7,-18-bob);c.quadraticCurveTo(-20,-14-bob+step*.4,-24,-6);c.quadraticCurveTo(-15,-8,-6,-11-bob);c.closePath();c.fill();
+ // head, face, hair
+ c.fillStyle='#d9b28c';c.beginPath();c.ellipse(2,-29-bob,9,11,0,0,7);c.fill();
+ c.fillStyle='#241a12';c.beginPath();c.ellipse(-3,-32-bob,7,9,-.3,0,7);c.fill();
+ c.fillStyle='#1a120a';c.beginPath();c.arc(7,-30-bob,1.6,0,7);c.fill(); // eye
+ c.strokeStyle='rgba(90,50,30,.8)';c.lineWidth=1.3;c.beginPath();c.moveTo(6,-23-bob);c.lineTo(10,-23-bob);c.stroke(); // mouth
+ // lamplighter cap
+ c.fillStyle='#141e33';c.beginPath();c.ellipse(1,-38-bob,11,6.4,0,Math.PI,0);c.fill();c.fillRect(-10,-39-bob,22,4);
+ c.fillStyle='#0d1424';c.beginPath();c.ellipse(13,-36-bob,8,3,0,0,7);c.fill(); // brim
+ c.fillStyle='#e8c96a';c.beginPath();c.arc(3,-39-bob,3,0,7);c.fill();
+ c.fillStyle='#ffb25a';c.beginPath();c.ellipse(3,-39-bob,1.5,2.3,0,0,7);c.fill();
+ // right arm raised with torch
+ c.strokeStyle='#24365a';c.lineWidth=7.4;c.beginPath();c.moveTo(10,-13-bob);c.quadraticCurveTo(20,-16-bob,26,-22-bob);c.stroke();
+ c.fillStyle='#d9b28c';c.beginPath();c.arc(27,-23-bob,4.4,0,7);c.fill();
+ c.strokeStyle='#5a3d1e';c.lineWidth=5;c.beginPath();c.moveTo(24,-18-bob);c.lineTo(32,-34-bob);c.stroke();
+ c.fillStyle='#3a2812';c.beginPath();c.ellipse(33,-36-bob,5,7,.4,0,7);c.fill();
+ const f=1+Math.sin(t*13)*.22;
+ c.fillStyle=PAL.amber;c.beginPath();c.ellipse(35,-47-bob,8*f,13*f,.25,0,7);c.fill();
+ c.fillStyle=PAL.core;c.beginPath();c.ellipse(35,-45-bob,4.4*f,7.4*f,.25,0,7);c.fill();
  c.restore();
 }
 export function drawMonster(c,m,t,alpha=1){
