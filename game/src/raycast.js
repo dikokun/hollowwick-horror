@@ -2,10 +2,10 @@
 export function wallTexture(base){
  const t=document.createElement('canvas');t.width=t.height=128;const g=t.getContext('2d');
  g.fillStyle=`rgb(${base[0]},${base[1]},${base[2]})`;g.fillRect(0,0,128,128);
- for(let y=0;y<8;y++)for(let x=0;x<4;x++){const v=(x*37+y*61)%23-11;
+ for(let y=0;y<16;y++)for(let x=0;x<8;x++){const v=(x*37+y*61)%23-11;
   g.fillStyle=`rgb(${base[0]+v+14},${base[1]+v+10},${base[2]+v+8})`;
-  g.fillRect(x*32+(y%2)*16-16,y*16+1,30,14)}
- g.fillStyle='rgba(0,0,0,.35)';for(let y=0;y<=8;y++)g.fillRect(0,y*16-1,128,2);
+  g.fillRect(x*16+(y%2)*8-8,y*8+1,14,6)}
+ g.fillStyle='rgba(0,0,0,.35)';for(let y=0;y<=16;y++)g.fillRect(0,y*8-1,128,1);
  g.fillStyle='rgba(20,14,8,.5)';
  for(let i=0;i<26;i++)g.fillRect((i*53)%128,(i*97)%128,3,9); // grime streaks
  g.fillStyle='rgba(255,230,190,.10)';g.fillRect(0,0,128,10);
