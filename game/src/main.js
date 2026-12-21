@@ -106,7 +106,7 @@ function drawProp(c,x,y,size,kind){
   c.strokeStyle='#2e5a3a';c.lineWidth=6;c.lineCap='round';
   for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(0,-h*.26);c.quadraticCurveTo(i*w*.22,-h*.7,i*w*.3,-h*(.82-Math.abs(i)*.1));c.stroke()}}
  else if(kind==='shelf'){c.fillStyle='#3d2c18';c.fillRect(-w*.5,-h,w,h);
-  const cols=['#7a3a3a','#3a5a7a','#7a6a3a','#3a7a4a','#5a3a7a'];
+  const cols=['#4a2e2e','#2e3a4a','#4a4028','#2e4536','#3a2e4a'];
   for(let r=0;r<3;r++)for(let b=0;b<5;b++){c.fillStyle=cols[(r*5+b)%5];
    c.fillRect(-w*.44+b*w*.18,-h*.92+r*h*.3,w*.13,h*.24)}}
  else if(kind==='valve'){c.strokeStyle='#9c4336';c.lineWidth=10;c.beginPath();c.arc(0,-h*.55,w*.34,0,7);c.stroke();
