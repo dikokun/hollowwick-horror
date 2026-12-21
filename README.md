@@ -22,3 +22,7 @@ Open `game/index.html` in a desktop browser (or serve `game/` with any static se
 - `game/src/main.js` — game loop, input, zones, death and escape
 
 MIT licensed. Original idea, art, sounds, and names.
+
+[![make.fun · best-horror-game-20261220-1600](https://make.fun/badge/best-horror-game-20261220-1600.svg)](https://make.fun/bounty/best-horror-game-20261220-1600?utm_source=github&utm_medium=readme&utm_campaign=best-horror-game-20261220-1600)
+[![rank](https://make.fun/badge/best-horror-game-20261220-1600/dikokun/hollowwick-horror/rank.svg)](https://make.fun/bounty/best-horror-game-20261220-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-horror-game-20261220-1600)
+[![reward](https://make.fun/badge/best-horror-game-20261220-1600/dikokun/hollowwick-horror/reward.svg)](https://make.fun/bounty/best-horror-game-20261220-1600?utm_source=github&utm_medium=readme&utm_campaign=best-horror-game-20261220-1600)
