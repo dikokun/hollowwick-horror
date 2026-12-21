@@ -88,7 +88,7 @@ function update(dt){
  else if(monster.state==='suspicion')monster.state='drift';
  heartbeat(Math.max(0,1-md/8),dt);
  if(md<.62){hearts--;sting();trauma=1;monster.state='drift';
-  const m=MAPS[zone];m.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{if(ch==='M'){monster.x=x+.5;monster.y=y+.5}})});
+  monster.tx=1.5;monster.ty=1.5;monster.timer=4;
   if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
  for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
   it.taken=true;pickup();
