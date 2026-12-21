@@ -234,7 +234,7 @@ function draw(){
   c.fillStyle='#eef6ff';c.font='700 84px Georgia,serif';c.fillText('YOU ESCAPED',640,420);
   c.font='italic 26px Georgia,serif';c.fillStyle='#c9d8e8';
   c.fillText('Dawn. The manor keeps the dark — and whatever is still hungry in it.',640,478);
-  c.font='21px Georgia,serif';c.fillText('Click to play again',640,540);
+  c.font='21px Georgia,serif';c.fillText('Notes '+notes+'/4 · Oil '+Math.round(oil)+'% · Wick-hearts '+hearts+'/3',640,516);c.fillText('Click to play again',640,552);
   if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
 }
 if(shot){state='play';
