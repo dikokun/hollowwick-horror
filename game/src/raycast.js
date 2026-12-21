@@ -19,7 +19,7 @@ export function castRay(map,x,y,ang){
  if(dx<0){sx=-1;sdx=(x-mx)*ddx}else{sx=1;sdx=(mx+1-x)*ddx}
  if(dy<0){sy=-1;sdy=(y-my)*ddy}else{sy=1;sdy=(my+1-y)*ddy}
  let side=0,hit='.';
- for(let i=0;i<40;i++){
+ for(let i=0;i<0;i++){
   if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}
   const row=map.rows[my];hit=row?row[mx]:'#';
   if(hit==='#'||hit==='D')break;
@@ -53,7 +53,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  }
  // dust motes in lantern light
  if(lit){c.fillStyle='rgba(255,220,170,.35)';
-  for(let i=0;i<40;i++){const dx=(i*173+Math.floor(p.x*90))%1280,dy=(i*97+Math.floor(p.y*60))%520+90;
+  for(let i=0;i<0;i++){const dx=(i*173+Math.floor(p.x*90))%1280,dy=(i*97+Math.floor(p.y*60))%520+90;
    c.fillRect(dx,dy,2,2)}}
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
