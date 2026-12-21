@@ -88,16 +88,13 @@ export function drawLantern(c,lit,t,bob){
   const halo=c.createRadialGradient(0,-8,20,0,-8,340);
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
- // fist grip on the handle, like first-person lantern viewmodels: fingers curl under the bar
+ // simple fist wrapped around the handle
  c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(200,190);c.quadraticCurveTo(120,20,40,-96);c.lineTo(88,-126);c.quadraticCurveTo(150,-12,260,160);c.closePath();c.fill();
  c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(44,-86);c.lineTo(82,-112);c.lineTo(94,-86);c.lineTo(58,-60);c.closePath();c.fill();
- c.fillStyle='#c9a582';c.beginPath();c.ellipse(42,-116,36,28,-.35,0,7);c.fill(); // fist
- c.fillStyle='#dcb98f';c.beginPath();c.ellipse(36,-124,33,25,-.35,0,7);c.fill();
- for(let i=0;i<4;i++){const fx=-2+i*17,fy=-146+Math.abs(i-1.5)*4;
-  c.fillStyle='#b98a63';c.beginPath();c.arc(fx+3,fy+3,10,0,7);c.fill();
-  c.fillStyle='#dcb98f';c.beginPath();c.arc(fx,fy,9.5,0,7);c.fill();} // knuckle bumps over the bar
- c.strokeStyle='#dcb98f';c.lineWidth=16;c.lineCap='round';
- c.beginPath();c.moveTo(66,-104);c.quadraticCurveTo(84,-128,74,-150);c.stroke(); // thumb up the side
+ c.fillStyle='#c9a582';c.beginPath();c.ellipse(24,-128,42,32,-.3,0,7);c.fill();
+ c.fillStyle='#dcb98f';c.beginPath();c.ellipse(18,-136,39,29,-.3,0,7);c.fill();
+ c.strokeStyle='rgba(150,105,70,.55)';c.lineWidth=4;c.lineCap='round';
+ for(let i=0;i<3;i++){c.beginPath();c.moveTo(-12+i*20,-158);c.quadraticCurveTo(-8+i*20,-140,-12+i*20,-124);c.stroke()}
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();
