@@ -71,7 +71,18 @@ function update(dt){
  if(monster.state==='drift'){monster.timer-=dt;
   if(monster.timer<=0){monster.timer=3+Math.random()*3;
    monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8}}
- const mdx=monster.tx-monster.x,mdy=monster.ty-monster.y,mdl=Math.hypot(mdx,mdy);
+ // BFS pathfinding so the monster routes around walls
+ let wx=monster.tx,wy=monster.ty;
+ {const sx=Math.floor(monster.x),sy=Math.floor(monster.y),gx=Math.floor(monster.tx),gy=Math.floor(monster.ty);
+  const key=(x,y)=>y*32+x,prev=new Map([[key(sx,sy),null]]),q=[[sx,sy]];
+  while(q.length){const[x,y]=q.shift();if(x===gx&&y===gy)break;
+   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
+    if(prev.has(key(nx,ny))||solid(map,nx+.5,ny+.5))continue;
+    prev.set(key(nx,ny),[x,y]);q.push([nx,ny])}}
+  if(prev.has(key(gx,gy))){let cur=[gx,gy];
+   while(prev.get(key(cur[0],cur[1]))&&!(prev.get(key(cur[0],cur[1]))[0]===sx&&prev.get(key(cur[0],cur[1]))[1]===sy))cur=prev.get(key(cur[0],cur[1]));
+   wx=cur[0]+.5;wy=cur[1]+.5}}
+ const mdx=wx-monster.x,mdy=wy-monster.y,mdl=Math.hypot(mdx,mdy);
  if(mdl>.15){const mx=monster.x,my=monster.y;moveEntity(monster,mdx/mdl*ms*dt,mdy/mdl*ms*dt,map,.3);
    if(items.some(it=>['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'].includes(it.kind)&&Math.hypot(monster.x-it.x,monster.y-it.y)<.45)){monster.x=mx;monster.y=my}}
  else if(monster.state==='suspicion')monster.state='drift';
