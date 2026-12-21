@@ -184,6 +184,7 @@ function draw(){
  }
  c.restore();
  if(state==='play')drawLantern(c,lit,time,Math.sin(time*7)*4);
+ if(hitT>1.15){c.strokeStyle='rgba(230,220,200,.9)';c.lineWidth=10;c.lineCap='round';for(let i=0;i<3;i++){c.beginPath();c.moveTo(900+i*70,180);c.quadraticCurveTo(760+i*70,360,620+i*70,540);c.stroke()}}
  vignette(c,state==='dead'?1:hearts===1?.5:0);
  if(sanity<35&&state==='play'){c.fillStyle=`rgba(90,10,20,${.16+Math.sin(time*5)*.07})`;c.fillRect(0,0,1280,720)}
  if(state==='play'){
