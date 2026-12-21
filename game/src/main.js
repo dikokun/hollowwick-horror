@@ -179,6 +179,15 @@ function draw(){
  bar(700,692,240,stamina,'#7fa88b','STAMINA');
  c.textAlign='left';c.font='700 20px Georgia,serif';c.fillStyle=hearts===1?'#ff6a5a':'#e8ddc4';
  c.fillText(Math.round(62+Math.max(0,1-Math.hypot(p.x-monster.x,p.y-monster.y)/8)*86)+' BPM',42,612);
+ // minimap
+ c.fillStyle='rgba(5,6,10,.7)';c.fillRect(1076,96,180,132);
+ c.strokeStyle='rgba(255,178,90,.4)';c.strokeRect(1076,96,180,132);
+ map.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
+  if(ch==='#'){c.fillStyle='#3a4356';c.fillRect(1084+x*10,104+y*10,9,9)}
+  if(ch==='D'){c.fillStyle='#ffb25a';c.fillRect(1084+x*10,104+y*10,9,9)}})});
+ c.fillStyle='#ffe3b0';c.beginPath();c.arc(1084+p.x*10,104+p.y*10,4,0,7);c.fill();
+ c.strokeStyle='#ffe3b0';c.beginPath();c.moveTo(1084+p.x*10,104+p.y*10);
+ c.lineTo(1084+(p.x+Math.cos(p.angle)*.8)*10,104+(p.y+Math.sin(p.angle)*.8)*10);c.stroke();
  c.textAlign='right';c.font='700 21px Georgia,serif';c.fillStyle='#ffe3b0';
  c.fillText(hasKey?'PEMBERAT DIPEGANG — KE PINTU':'AMBIL PEMBERAT LONCENG',1256,50);
  c.font='15px Georgia,serif';c.fillStyle='#c9b896';
