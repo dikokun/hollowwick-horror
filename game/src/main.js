@@ -5,11 +5,11 @@ import{drawRoom,drawPickup,drawPlayer,drawMonster,lightMask,drawHUD,vignette}fro
 import{startAudio,setMuted,heartbeat,sting,pickup,doorSound,step}from'./audio.js';
 const cv=document.getElementById('game'),c=cv.getContext('2d');
 const shot=new URLSearchParams(location.search).get('shot');
-let state='title',paused=false,muted=false,best=+(localStorage.getItem('hollowwick-best')||0),zone=0,hearts=3,oil=100,hasKey=false,lit=true,msg='',msgT=0,trauma=0,stepT=0,time=0;
+let state='title',stamina=100,notes=0,paused=false,muted=false,best=+(localStorage.getItem('hollowwick-best')||0),zone=0,hearts=3,oil=100,hasKey=false,lit=true,msg='',msgT=0,trauma=0,stepT=0,time=0;
 let p={x:150,y:360,angle:0},monster=null,items=[];
 const keys={},mouse={x:900,y:360};
 function loadZone(i){zone=i;const z=ZONES[i];p.x=z.spawn[0];p.y=z.spawn[1];monster=makeMonster(z);
- items=[...z.oil.map(o=>({x:o[0],y:o[1],kind:'oil'})),{x:z.key[0],y:z.key[1],kind:'key'}];hasKey=false;msg=z.sub;msgT=4}
+ items=[...z.oil.map(o=>({x:o[0],y:o[1],kind:'oil'})),{x:z.key[0],y:z.key[1],kind:'key'}];if(i<4)items.push({x:200+i*260,y:150+((i*173)%420),kind:'note'});hasKey=false;msg=z.sub;msgT=4}
 function reset(){hearts=3;oil=100;lit=true;loadZone(0);state='play'}
 addEventListener('keydown',e=>{if([' ','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault();keys[e.key.toLowerCase()]=true;startAudio();
  if(e.key.toLowerCase()==='p'&&state==='play')paused=!paused;
@@ -23,7 +23,8 @@ function update(dt){
  if(paused)return;
  time+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg=''}
  if(state!=='play')return;
- const z=ZONES[zone],running=keys['shift'],speed=running?238:158;
+ const z=ZONES[zone],running=keys['shift']&&stamina>2,speed=running?238:158;
+ stamina=Math.max(0,Math.min(100,stamina+(running?-26:15)*dt));
  let dx=(keys['d']?1:0)-(keys['a']?1:0),dy=(keys['s']?1:0)-(keys['w']?1:0);
  const len=Math.hypot(dx,dy)||1;
  if(dx||dy){const nx=p.x+dx/len*speed*dt,ny=p.y+dy/len*speed*dt;
@@ -31,12 +32,13 @@ function update(dt){
   stepT-=dt;if(stepT<=0){stepT=running?.27:.42;step(running)}}
  p.angle=Math.atan2(mouse.y-p.y,mouse.x-p.x);
  if(lit){oil-=dt*(running?2.5:1.9);if(oil<=0){oil=0;lit=false;msg='The torch died. Find oil.';msgT=3}}
- const d=updateMonster(monster,z,p,dt,lit,running&&(dx||dy));
+ const d=updateMonster(monster,z,p,dt,lit,running&&(dx||dy),zone);
  heartbeat(Math.max(0,1-d/520),dt);
  if(d<46){hearts--;sting();trauma=1;monster.state='drift';monster.x=ZONES[zone].monster[0];monster.y=ZONES[zone].monster[1];
   if(hearts<=0){state='dead'}else{msg='It took a heart of wick. Run.';msgT=3}}
  for(const it of items){if(!it.taken&&Math.hypot(p.x-it.x,p.y-it.y)<38){it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
+  else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the torch and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
   else{hasKey=true;msg='The brass key. The door, quickly.'}msgT=3}}
  if(hasKey&&Math.abs(p.x-640)<62&&p.y<86){doorSound();
   if(zone>=ZONES.length-1){state='escape';best=Math.max(best,hearts);localStorage.setItem('hollowwick-best',best)}else loadZone(zone+1)}
@@ -53,7 +55,7 @@ function draw(){
  c.restore();
  lightMask(c,p,lit,oil,time);
  vignette(c,state==='dead'?1:hearts===1?.55:0);
- if(state==='play')drawHUD(c,{zoneName:z.name,hearts,oil,hasKey,msg});
+ if(state==='play')drawHUD(c,{zoneName:z.name+' · NOTES '+notes+'/4',hearts,oil,hasKey,msg,stamina});
  if(state==='title'&&!shot){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';
   c.fillStyle='#ffe3b0';c.font='700 96px Georgia,serif';c.fillText('HOLLOWWICK',640,270);
   c.fillStyle='#c9b896';c.font='italic 27px Georgia,serif';

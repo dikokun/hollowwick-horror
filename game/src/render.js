@@ -36,6 +36,7 @@ export function drawRoom(c,z,t){
 export function drawPickup(c,x,y,kind,t){
  const bob=Math.sin(t*3+x)*4;c.save();c.translate(x,y+bob);
  if(kind==='oil'){c.fillStyle='#7a4a1e';c.fillRect(-13,-18,26,36);c.fillStyle=PAL.amber;c.fillRect(-13,-18,26,9);c.fillStyle=PAL.core;c.beginPath();c.ellipse(0,2,6,10,0,0,7);c.fill()}
+ else if(kind==='note'){c.fillStyle='#e8ddc4';c.fillRect(-14,-18,28,36);c.fillStyle='#8e2b2b';c.fillRect(-14,-18,28,7);c.strokeStyle='#5a4a33';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-9,-4+i*7);c.lineTo(9,-4+i*7);c.stroke()}}
  else{c.strokeStyle='#e8c96a';c.lineWidth=6;c.beginPath();c.arc(-12,0,13,0,7);c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(34,0);c.moveTo(24,0);c.lineTo(24,12);c.moveTo(34,0);c.lineTo(34,15);c.stroke()}
  c.restore();
  const g=c.createRadialGradient(x,y,2,x,y,66);g.addColorStop(0,'rgba(255,190,100,.4)');g.addColorStop(1,'rgba(255,190,100,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,66,0,7);c.fill();
@@ -130,6 +131,7 @@ export function drawHUD(c,s){
  c.fillStyle='#141a24';c.fillRect(168,94,160,15);c.fillStyle=s.oil>25?PAL.amber:PAL.blood;c.fillRect(168,94,160*Math.max(0,s.oil)/100,15);
  c.strokeStyle='rgba(255,227,176,.6)';c.strokeRect(168,94,160,15);
  c.fillStyle='#e8ddc4';c.font='13px Georgia,serif';c.fillText('TORCH OIL',168,90);
+ c.fillStyle='#141a24';c.fillRect(42,114,286,7);c.fillStyle='#7fa88b';c.fillRect(42,114,286*Math.max(0,s.stamina??100)/100,7);
  c.textAlign='right';c.font='700 21px Georgia,serif';c.fillStyle=PAL.core;
  c.fillText(s.hasKey?'KEY HELD — REACH THE DOOR':'FIND THE BRASS KEY',1252,50);
  c.font='15px Georgia,serif';c.fillStyle='#c9b896';c.fillText('WASD move · mouse aim · SHIFT run · F douse torch',1252,76);
