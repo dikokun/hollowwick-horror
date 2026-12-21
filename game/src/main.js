@@ -79,7 +79,7 @@ function update(dt){
   it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
   else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the lantern and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
-  else{hasKey=true;msg='The brass key. The door, quickly.'}
+  else{hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='The brass key. The door, quickly.'}
   msgT=3.4}}
  // exit door cell
  const doorY=MAPS[zone].rows.length-1;
@@ -119,9 +119,10 @@ function draw(){
   else drawSprite(c,p,sp,zbuf,(x,y,size)=>drawPickup(c,x,y-size*.3,sp.kind,time));
  }
  c.restore();
- drawLantern(c,lit,time,Math.sin(time*7)*4);
+ if(state==='play')drawLantern(c,lit,time,Math.sin(time*7)*4);
  vignette(c,state==='dead'?1:hearts===1?.5:0);
  if(sanity<35&&state==='play'){c.fillStyle=`rgba(90,10,20,${.16+Math.sin(time*5)*.07})`;c.fillRect(0,0,1280,720)}
+ if(state==='play'){
  // HUD
  c.textAlign='left';c.fillStyle='rgba(5,6,10,.66)';c.fillRect(24,22,372,92);
  c.strokeStyle='rgba(255,178,90,.4)';c.lineWidth=2;c.strokeRect(24,22,372,92);
@@ -132,7 +133,7 @@ function draw(){
   const x=300+i*34,y=66;c.moveTo(x,y+9);c.bezierCurveTo(x-16,y-9,x-4,y-20,x,y-8);c.bezierCurveTo(x+4,y-20,x+16,y-9,x,y+9);c.fill()}
  bar(42,640,240,oil,oil>25?'#ffb25a':'#c23a3a','LANTERN OIL');
  bar(42,692,240,sanity,'#9a7fd4','SANITY');
- bar(998,640,240,stamina,'#7fa88b','STAMINA');
+ bar(700,692,240,stamina,'#7fa88b','STAMINA');
  c.textAlign='left';c.font='700 20px Georgia,serif';c.fillStyle=hearts===1?'#ff6a5a':'#e8ddc4';
  c.fillText(Math.round(62+Math.max(0,1-Math.hypot(p.x-monster.x,p.y-monster.y)/8)*86)+' BPM',42,612);
  // minimap
@@ -150,6 +151,7 @@ function draw(){
  c.fillText('WASD move · mouse look · SHIFT run · F douse lantern',1058,76);
  if(msg){c.textAlign='center';c.font='italic 24px Georgia,serif';
   c.fillStyle='rgba(232,221,196,.94)';c.fillText(msg,640,600)}
+ }
  if(paused&&state==='play'){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';
   c.fillStyle='#ffe3b0';c.font='700 64px Georgia,serif';c.fillText('PAUSED',640,340);
   c.font='21px Georgia,serif';c.fillStyle='#c9b896';c.fillText('P resume · M mute · F douse lantern',640,398)}
@@ -178,7 +180,7 @@ function draw(){
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=8.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
  if(shot==='2'){loadZone(1);p.x=1.5;p.y=9.5;p.angle=-.15;monster.x=8.5;monster.y=9.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
- if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;msg='The brass key. The door, quickly.'}
+ if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='The brass key. The door, quickly.'}
  if(shot==='4'){loadZone(4);state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
 }else{loadZone(0);let last=performance.now();
