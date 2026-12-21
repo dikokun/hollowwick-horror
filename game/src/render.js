@@ -121,7 +121,7 @@ export function lightMask(c,p,lit,oil,t){
   c.fillRect(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r+Math.sin(t+i)*6,2.4,2.4)}
 }
 export function drawHUD(c,s){
- c.save();
+ c.save();c.textAlign='left';
  c.fillStyle='rgba(5,6,10,.62)';c.fillRect(24,22,330,104);c.strokeStyle='rgba(255,178,90,.4)';c.lineWidth=2;c.strokeRect(24,22,330,104);
  c.fillStyle=PAL.core;c.font='700 25px Georgia,serif';c.fillText('HOLLOWWICK',42,56);
  c.font='16px Georgia,serif';c.fillStyle='#c9b896';c.fillText(s.zoneName,42,82);
