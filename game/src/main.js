@@ -167,7 +167,7 @@ function draw(){
  for(const sp of sprites){
   if(sp.kind==='monster')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
    c.save();c.translate(x,y-size*.27);c.scale(size/230,size/230); // shroud hem + shadow land on the floor line y
-   drawMonster(c,{x:0,y:0},time,Math.min(1,.35+size/500));c.restore()});
+   drawMonster(c,{x:0,y:0},time,Math.min(1,.9+size/900));c.restore()});
   else if(sp.kind==='candle')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
    drawPickup(c,x,y-size*.28,'candle',time,Math.max(.5,Math.min(1.5,size/260)));
    const g=c.createRadialGradient(x,y-size*.3,4,x,y-size*.3,size*.7);
