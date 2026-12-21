@@ -162,7 +162,7 @@ function draw(){
   .sort((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)-Math.hypot(a.x-p.x,a.y-p.y));
  for(const sp of sprites){
   if(sp.kind==='monster')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
-   c.save();c.translate(x,y-size*.62);c.scale(size/230,size/230);c.translate(-sp.x*0,-0);
+   c.save();c.translate(x,y-size*.62);c.scale(size/230,size/230);
    drawMonster(c,{x:0,y:0},time,Math.min(1,2.2/Math.max(1,size/160)));c.restore()});
   else if(sp.kind==='candle')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
    drawPickup(c,x,y-size*.28,'oil',time);
