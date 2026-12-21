@@ -65,7 +65,7 @@ function update(dt){
   if(hearts<=0)state='dead'}
  // monster: drift / suspicion / hunt; light and noise attract, dousing hides
  const senses=los(map,monster.x,monster.y,p.x,p.y)&&((lit&&md<6.5)||md<(running?3.2:1.4))&&!nearCandle;
- if(senses){monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4;monster.seen=2.4}
+ if(senses){monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4}
  else if(monster.state==='hunt'){monster.seen-=dt;if(monster.seen<=0)monster.state='suspicion'}
  let ms=(monster.state==='hunt'?2.25:monster.state==='suspicion'?1.35:.65)*(1+zone*.07);
  if(monster.state==='drift'){monster.timer-=dt;
