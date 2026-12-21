@@ -55,7 +55,7 @@ function draw(){
  c.restore();
  lightMask(c,p,lit,oil,time);
  vignette(c,state==='dead'?1:hearts===1?.55:0);
- if(state==='play')drawHUD(c,{zoneName:z.name+' · NOTES '+notes+'/4',hearts,oil,hasKey,msg,stamina});
+ if(state==='play')drawHUD(c,{zoneName:z.name,hearts,oil,hasKey,msg,stamina});
  if(state==='title'&&!shot){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';
   c.fillStyle='#ffe3b0';c.font='700 96px Georgia,serif';c.fillText('HOLLOWWICK',640,270);
   c.fillStyle='#c9b896';c.font='italic 27px Georgia,serif';

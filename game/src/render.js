@@ -123,15 +123,15 @@ export function lightMask(c,p,lit,oil,t){
 }
 export function drawHUD(c,s){
  c.save();c.textAlign='left';
- c.fillStyle='rgba(5,6,10,.62)';c.fillRect(24,22,330,104);c.strokeStyle='rgba(255,178,90,.4)';c.lineWidth=2;c.strokeRect(24,22,330,104);
+ c.fillStyle='rgba(5,6,10,.62)';c.fillRect(24,22,356,118);c.strokeStyle='rgba(255,178,90,.4)';c.lineWidth=2;c.strokeRect(24,22,356,118);
  c.fillStyle=PAL.core;c.font='700 25px Georgia,serif';c.fillText('HOLLOWWICK',42,56);
  c.font='16px Georgia,serif';c.fillStyle='#c9b896';c.fillText(s.zoneName,42,82);
  for(let i=0;i<3;i++){c.fillStyle=i<s.hearts?PAL.blood:'#2a2f3a';c.beginPath();
-  const x=52+i*36,y=106;c.moveTo(x,y+8);c.bezierCurveTo(x-15,y-8,x-4,y-18,x,y-7);c.bezierCurveTo(x+4,y-18,x+15,y-8,x,y+8);c.fill()}
- c.fillStyle='#141a24';c.fillRect(168,94,160,15);c.fillStyle=s.oil>25?PAL.amber:PAL.blood;c.fillRect(168,94,160*Math.max(0,s.oil)/100,15);
- c.strokeStyle='rgba(255,227,176,.6)';c.strokeRect(168,94,160,15);
+  const x=52+i*36,y=110;c.moveTo(x,y+8);c.bezierCurveTo(x-15,y-8,x-4,y-18,x,y-7);c.bezierCurveTo(x+4,y-18,x+15,y-8,x,y+8);c.fill()}
+ c.fillStyle='#141a24';c.fillRect(168,96,188,15);c.fillStyle=s.oil>25?PAL.amber:PAL.blood;c.fillRect(168,96,188*Math.max(0,s.oil)/100,15);
+ c.strokeStyle='rgba(255,227,176,.6)';c.strokeRect(168,96,188,15);
  c.fillStyle='#e8ddc4';c.font='13px Georgia,serif';c.fillText('TORCH OIL',168,90);
- c.fillStyle='#141a24';c.fillRect(42,114,286,7);c.fillStyle='#7fa88b';c.fillRect(42,114,286*Math.max(0,s.stamina??100)/100,7);
+ c.fillStyle='#141a24';c.fillRect(42,124,314,7);c.fillStyle='#7fa88b';c.fillRect(42,124,314*Math.max(0,s.stamina??100)/100,7);
  c.textAlign='right';c.font='700 21px Georgia,serif';c.fillStyle=PAL.core;
  c.fillText(s.hasKey?'KEY HELD — REACH THE DOOR':'FIND THE BRASS KEY',1252,50);
  c.font='15px Georgia,serif';c.fillStyle='#c9b896';c.fillText('WASD move · mouse aim · SHIFT run · F douse torch',1252,76);
