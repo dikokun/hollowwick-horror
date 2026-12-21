@@ -240,8 +240,8 @@ function draw(){
 }
 if(shot){state='play';
  if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=6.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
- if(shot==='2'){loadZone(1);p.x=5.5;p.y=8.5;p.angle=-.35;monster.x=11.5;monster.y=6.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
- if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Bell weight held. To the door, fast.'}
+ if(shot==='2'){loadZone(1);p.x=5.5;p.y=8.5;p.angle=-.35;monster.x=9.5;monster.y=8.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
+ if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=6.2;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Bell weight held. To the door, fast.'}
  if(shot==='4'){loadZone(4);items=[];state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
 }else{loadZone(0);let last=performance.now();
