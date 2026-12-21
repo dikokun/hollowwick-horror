@@ -41,11 +41,11 @@ export function drawScene(c,map,p,tex,lit,oil,t){
   const rowDist=320/(360-y);
   const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
   let fx=p.x+.31+rowDist*(dirX-planeX),fy=p.y+.17+rowDist*(dirY-planeY);
-  const shade=Math.max(0,1-rowDist/(lit?4.2:1.3));
+  const shade=Math.max(0,1-rowDist/(lit?6.5:1.6));
   for(let x=0;x<1280;x+=8){
    const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
    const beam=(ty%4===0)?.45:((tx+ty)%2===0)?.8:.62;
-   const v=Math.floor(46*shade*beam);
+   const v=Math.floor(78*shade*beam);
    c.fillStyle=`rgb(${v+6},${Math.floor(v*.72)+4},${Math.floor(v*.48)+3})`;
    c.fillRect(x,y-4,8,4);
    fx+=stepX*8;fy+=stepY*8;
@@ -66,10 +66,6 @@ export function drawScene(c,map,p,tex,lit,oil,t){
    fx+=stepX*8;fy+=stepY*8;
   }
  }
- // dust motes in lantern light
- if(lit){c.fillStyle='rgba(255,220,170,.35)';
-  for(let i=0;i<0;i++){const dx=(i*173+Math.floor(p.x*90))%1280,dy=(i*97+Math.floor(p.y*60))%520+90;
-   c.fillRect(dx,dy,2,2)}}
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
  const reach=(lit?1.9+oil*.032:0.55)*flick;
