@@ -33,13 +33,13 @@ export function drawRoom(c,z,t){
  c.fillStyle='#1c1208';c.fillRect(588,0,104,52);c.strokeStyle='#8a6f34';c.lineWidth=4;c.strokeRect(588,0,104,52);
  c.fillStyle=PAL.amber;c.beginPath();c.arc(676,28,5,0,7);c.fill();
 }
-export function drawPickup(c,x,y,kind,t){
- const bob=Math.sin(t*3+x)*4;c.save();c.translate(x,y+bob);
+export function drawPickup(c,x,y,kind,t,scale=1){
+ const bob=Math.sin(t*3+x)*4*scale;c.save();c.translate(x,y+bob);c.scale(scale,scale);
  if(kind==='oil'){c.fillStyle='#7a4a1e';c.fillRect(-13,-18,26,36);c.fillStyle=PAL.amber;c.fillRect(-13,-18,26,9);c.fillStyle=PAL.core;c.beginPath();c.ellipse(0,2,6,10,0,0,7);c.fill()}
  else if(kind==='note'){c.fillStyle='#e8ddc4';c.fillRect(-14,-18,28,36);c.fillStyle='#8e2b2b';c.fillRect(-14,-18,28,7);c.strokeStyle='#5a4a33';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-9,-4+i*7);c.lineTo(9,-4+i*7);c.stroke()}}
  else{c.strokeStyle='#e8c96a';c.lineWidth=6;c.beginPath();c.arc(-12,0,13,0,7);c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(34,0);c.moveTo(24,0);c.lineTo(24,12);c.moveTo(34,0);c.lineTo(34,15);c.stroke()}
  c.restore();
- const g=c.createRadialGradient(x,y,2,x,y,66);g.addColorStop(0,'rgba(255,190,100,.4)');g.addColorStop(1,'rgba(255,190,100,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,66,0,7);c.fill();
+ const g=c.createRadialGradient(x,y,2,x,y,66*scale);g.addColorStop(0,'rgba(255,190,100,.4)');g.addColorStop(1,'rgba(255,190,100,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,66*scale,0,7);c.fill();
 }
 export function drawPlayer(c,p,t){
  // Upright 3/4 figure (readable in screenshots), flips with aim direction.
@@ -93,7 +93,8 @@ export function drawMonster(c,m,t,alpha=1){
  c.beginPath();c.moveTo(24,-52);c.quadraticCurveTo(58,-6,50-sway,58);c.stroke();
  c.strokeStyle='#cfc4ae';c.lineWidth=3.4;
  for(const s of[-1,1])for(let i=0;i<3;i++){c.beginPath();c.moveTo(s*50-(s>0?sway:-sway),58);c.lineTo(s*(44+i*8)-(s>0?sway:-sway),82+i*5);c.stroke()} // claws
- c.fillStyle='#d8cfb8';c.beginPath();c.ellipse(sway*.4,-88,19,27,sway*.01,0,7);c.fill(); // pale face
+ c.fillStyle='#a99c80';c.beginPath();c.ellipse(sway*.4,-88,17,25,sway*.01,0,7);c.fill(); // dim ivory face
+ c.strokeStyle='rgba(40,34,24,.6)';c.lineWidth=1.6;c.beginPath();c.moveTo(sway*.4-10,-104);c.lineTo(sway*.4-4,-88);c.lineTo(sway*.4-9,-74);c.moveTo(sway*.4+8,-106);c.lineTo(sway*.4+5,-92);c.stroke(); // cracks
  c.fillStyle='#050608';c.beginPath();c.ellipse(-7+sway*.4,-94,4.6,8,0,0,7);c.ellipse(7+sway*.4,-94,4.6,8,0,0,7);c.fill(); // hollow eyes
  c.beginPath();c.ellipse(sway*.4,-70,5.5,11,0,0,7);c.fill(); // open mouth
  c.restore();

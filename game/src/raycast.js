@@ -34,9 +34,6 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  c.fillStyle=g;c.fillRect(0,0,1280,360);
  g=c.createLinearGradient(0,360,0,720);g.addColorStop(0,'#1c130b');g.addColorStop(1,'#050302');
  c.fillStyle=g;c.fillRect(0,360,1280,360);
- // ceiling beams
- c.fillStyle='rgba(30,20,12,.85)';
- for(let i=0;i<4;i++){const y=150+i*i*14;c.fillRect(0,y,1280,5+i*2)}
  // floor casting: boards move with the player, anchored to the walls
  const dirX=Math.cos(p.angle),dirY=Math.sin(p.angle);
  const planeX=-dirY*.66,planeY=dirX*.66;
@@ -54,6 +51,10 @@ export function drawScene(c,map,p,tex,lit,oil,t){
    fx+=stepX*16;fy+=stepY*16;
   }
  }
+ // dust motes in lantern light
+ if(lit){c.fillStyle='rgba(255,220,170,.35)';
+  for(let i=0;i<40;i++){const dx=(i*173+Math.floor(p.x*90))%1280,dy=(i*97+Math.floor(p.y*60))%520+90;
+   c.fillRect(dx,dy,2,2)}}
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
  const reach=(lit?1.9+oil*.032:0.55)*flick;
@@ -64,7 +65,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
   const h=Math.min(1400,560/corr),y0=360-h/2;
   const sx=Math.floor(r.wallX*124);
   c.drawImage(tex,sx,0,4,128,i*colW,y0,colW+1,h);
-  const shade=Math.min(.94,corr/reach)+(r.side?.14:0);
+  const shade=Math.min(.88,corr/reach)+(r.side?.12:0);
   c.fillStyle=r.hit==='D'?`rgba(120,70,20,${Math.min(.85,shade*.8)})`:`rgba(2,3,6,${shade})`;
   c.fillRect(i*colW,y0,colW+1,h);
   if(r.hit==='D'){c.fillStyle=`rgba(255,190,90,${Math.max(0,.5-corr*.08)})`;c.fillRect(i*colW,y0+h*.42,colW+1,3)}
@@ -83,7 +84,7 @@ export function drawSprite(c,p,obj,zbuf,drawFn){
  drawFn(screenX,360+size*.5,size,dist);
 }
 export function drawLantern(c,lit,t,bob){
- c.save();c.translate(1035,610+bob);c.rotate(Math.sin(t*1.8)*.03);
+ c.save();c.translate(1085,632+bob);c.scale(.8,.8);c.rotate(Math.sin(t*1.8)*.03);
  c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(0,118,120,20,0,0,7);c.fill();
  c.strokeStyle='#2a2f38';c.lineWidth=13;c.beginPath();c.arc(0,-88,52,Math.PI,0);c.stroke(); // handle
  c.fillStyle='#171c26';c.fillRect(-58,-92,116,20); // cap
@@ -102,12 +103,13 @@ export function drawLantern(c,lit,t,bob){
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
  // simple fist wrapped around the handle
- c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(200,190);c.quadraticCurveTo(120,20,40,-96);c.lineTo(88,-126);c.quadraticCurveTo(150,-12,260,160);c.closePath();c.fill();
- c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(44,-86);c.lineTo(82,-112);c.lineTo(94,-86);c.lineTo(58,-60);c.closePath();c.fill();
- c.fillStyle='#c9a582';c.beginPath();c.ellipse(24,-128,42,32,-.3,0,7);c.fill();
- c.fillStyle='#dcb98f';c.beginPath();c.ellipse(18,-136,39,29,-.3,0,7);c.fill();
- c.strokeStyle='rgba(150,105,70,.55)';c.lineWidth=4;c.lineCap='round';
- for(let i=0;i<3;i++){c.beginPath();c.moveTo(-12+i*20,-158);c.quadraticCurveTo(-8+i*20,-140,-12+i*20,-124);c.stroke()}
+ c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(215,200);c.quadraticCurveTo(130,30,52,-78);c.lineTo(92,-104);c.quadraticCurveTo(155,-6,275,170);c.closePath();c.fill();
+ c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(52,-80);c.lineTo(88,-104);c.lineTo(100,-80);c.lineTo(66,-56);c.closePath();c.fill();
+ // fingers curled over the handle bar, thumb below it
+ c.strokeStyle='#dcb98f';c.lineWidth=15;c.lineCap='round';
+ for(let i=0;i<4;i++){c.beginPath();c.moveTo(-26+i*17,-118);c.quadraticCurveTo(-28+i*17,-96,-20+i*17,-84);c.stroke()}
+ c.strokeStyle='#c9a582';c.lineWidth=13;c.beginPath();c.moveTo(34,-92);c.quadraticCurveTo(16,-76,-2,-80);c.stroke();
+ c.fillStyle='#dcb98f';c.beginPath();c.ellipse(16,-122,30,17,-.35,0,7);c.fill();
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();

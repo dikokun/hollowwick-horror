@@ -21,7 +21,7 @@ function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[]
   if(ch==='N')items.push({x:x+.5,y:y+.5,kind:'note'});
   if(ch==='C')items.push({x:x+.5,y:y+.5,kind:'candle'});
   if(ch==='#'&&(x*7+y*13)%9===0)items.push({x:x+.5,y:y+.5,kind:'sconce'});
-  if(ch==='.'&&(x*11+y*17+i*5)%3===0)items.push({x:x+.5,y:y+.5,kind:['barrel','crate','table','plant','shelf','shelf','chair','pew'][(x+y+i)%8]});
+  if(ch==='.'&&(x*11+y*17+i*5)%3===0)items.push({x:x+.5,y:y+.5,kind:[['shelf','table','chair','crate'],['barrel','crate','barrel','table'],['pew','pew','table','crate'],['plant','plant','table','crate'],['crate','barrel','table','crate']][i][(x+y)%4]});
  })});
  msg=map.sub;msgT=4}
 function reset(){hearts=3;oil=100;sanity=100;notes=0;lit=true;loadZone(0);state='play'}
@@ -52,7 +52,8 @@ function update(dt){
  if(f||s){const len=Math.hypot(f,s);f/=len;s/=len;
   const dx=(Math.cos(p.angle)*f-Math.sin(p.angle)*s)*speed*dt;
   const dy=(Math.sin(p.angle)*f+Math.cos(p.angle)*s)*speed*dt;
-  moveEntity(p,dx,dy,map);
+  const px=p.x,py=p.y;moveEntity(p,dx,dy,map);
+  if(items.some(it=>['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'].includes(it.kind)&&Math.hypot(p.x-it.x,p.y-it.y)<.4)){p.x=px;p.y=py}
   stepT-=dt;if(stepT<=0){stepT=running?.27:.42;step(running)}}
  if(lit){oil-=dt*(running?2.5:1.9);if(oil<=0){oil=0;lit=false;msg='The lantern died. Find oil.';msgT=3}}
  // sanity: darkness and looking at it drain you; candle safe-zones restore (tension/release)
@@ -93,9 +94,10 @@ function update(dt){
 function drawProp(c,x,y,size,kind){
  const w=size*.52,h=size*.62;c.save();c.translate(x,y);
  c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(0,0,w*.55,w*.14,0,0,7);c.fill();
- if(kind==='barrel'){c.fillStyle='#5a4028';c.fillRect(-w*.32,-h*.8,w*.64,h*.8);
-  c.fillStyle='#6e4f30';c.fillRect(-w*.36,-h*.62,w*.72,h*.16);c.fillRect(-w*.36,-h*.3,w*.72,h*.16);
-  c.fillStyle='#2a2f38';c.fillRect(-w*.37,-h*.78,w*.74,5);c.fillRect(-w*.37,-h*.14,w*.74,5)}
+ if(kind==='barrel'){c.fillStyle='#46311d';c.beginPath();c.moveTo(-w*.26,0);c.quadraticCurveTo(-w*.36,-h*.4,-w*.26,-h*.78);c.lineTo(w*.26,-h*.78);c.quadraticCurveTo(w*.36,-h*.4,w*.26,0);c.closePath();c.fill();
+  c.fillStyle='#574026';c.beginPath();c.ellipse(0,-h*.78,w*.26,h*.07,0,0,7);c.fill();
+  c.strokeStyle='rgba(20,12,6,.55)';c.lineWidth=3;for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*w*.11,-h*.76);c.quadraticCurveTo(i*w*.15,-h*.4,i*w*.11,-2);c.stroke()}
+  c.fillStyle='#22262e';c.fillRect(-w*.31,-h*.64,w*.62,5);c.fillRect(-w*.32,-h*.2,w*.64,5)}
  else if(kind==='crate'){c.fillStyle='#6a5133';c.fillRect(-w*.42,-h*.62,w*.84,h*.62);
   c.strokeStyle='#3d2c18';c.lineWidth=5;c.strokeRect(-w*.42,-h*.62,w*.84,h*.62);
   c.beginPath();c.moveTo(-w*.42,-h*.62);c.lineTo(w*.42,0);c.moveTo(w*.42,-h*.62);c.lineTo(-w*.42,0);c.stroke()}
@@ -109,10 +111,11 @@ function drawProp(c,x,y,size,kind){
   const cols=['#4a2e2e','#2e3a4a','#4a4028','#2e4536','#3a2e4a'];
   for(let r=0;r<3;r++)for(let b=0;b<5;b++){c.fillStyle=cols[(r*5+b)%5];
    c.fillRect(-w*.44+b*w*.18,-h*.92+r*h*.3,w*.13,h*.24)}}
- else if(kind==='valve'){c.strokeStyle='#9c4336';c.lineWidth=10;c.beginPath();c.arc(0,-h*.55,w*.34,0,7);c.stroke();
+ else if(kind==='valve'){c.fillStyle='#2e3a3a';c.fillRect(-w*.7,-h*.62,w*1.4,h*.16);c.fillStyle='#3d4a4a';c.fillRect(-w*.7,-h*.62,w*1.4,h*.05);c.strokeStyle='#9c4336';c.lineWidth=10;c.beginPath();c.arc(0,-h*.55,w*.34,0,7);c.stroke();
   c.beginPath();c.moveTo(-w*.34,-h*.55);c.lineTo(w*.34,-h*.55);c.moveTo(0,-h*.89);c.lineTo(0,-h*.21);c.stroke();
   c.fillStyle='#2a2f38';c.fillRect(-w*.08,-h*.2,w*.16,h*.2)}
- else if(kind==='window'){c.strokeStyle='#a68a53';c.lineWidth=8;c.beginPath();c.arc(0,-h*.72,w*.36,0,7);c.stroke();
+ else if(kind==='window'){c.fillStyle='#23202e';c.fillRect(-w*.48,-h*1.18,w*.96,h*1.18);c.strokeStyle='#3a3648';c.lineWidth=4;c.strokeRect(-w*.48,-h*1.18,w*.96,h*1.18);
+  c.strokeStyle='#a68a53';c.lineWidth=8;c.beginPath();c.arc(0,-h*.72,w*.36,0,7);c.stroke();
   c.fillStyle='rgba(150,170,220,.35)';c.beginPath();c.arc(0,-h*.72,w*.32,0,7);c.fill();
   c.strokeStyle='#a68a53';c.lineWidth=5;c.beginPath();c.moveTo(-w*.36,-h*.72);c.lineTo(w*.36,-h*.72);c.moveTo(0,-h*1.08);c.lineTo(0,-h*.36);c.stroke()}
  else if(kind==='bell'){c.fillStyle='#a47848';c.beginPath();c.moveTo(-w*.34,0);c.quadraticCurveTo(-w*.3,-h*.8,0,-h*.95);c.quadraticCurveTo(w*.3,-h*.8,w*.34,0);c.closePath();c.fill();
@@ -124,9 +127,11 @@ function drawProp(c,x,y,size,kind){
  else if(kind==='counter'){c.fillStyle='#4a3520';c.fillRect(-w*.6,-h*.5,w*1.2,h*.5);
   c.fillStyle='#6e4f30';c.fillRect(-w*.65,-h*.58,w*1.3,h*.12);
   c.fillStyle='#c9a24a';for(let i=0;i<4;i++)c.fillRect(-w*.45+i*w*.28,-h*.4,w*.16,h*.22)}
- else{c.fillStyle='#4a3520';c.fillRect(-w*.3,-h*.55,w*.6,h*.1);
-  c.fillRect(-w*.3,-h*.95,w*.09,h*.95);c.fillRect(w*.21,-h*.95,w*.09,h*.5);
-  c.fillRect(-w*.28,-h*.45,w*.08,h*.45);c.fillRect(w*.2,-h*.45,w*.08,h*.45)}
+ else{ // chair: back slats, seat, legs
+  c.fillStyle='#3d2c18';c.fillRect(-w*.3,-h*.95,w*.09,h*.95);c.fillRect(w*.21,-h*.95,w*.09,h*.95);
+  c.fillStyle='#5a4028';c.fillRect(-w*.3,-h*.95,w*.6,h*.12);c.fillRect(-w*.3,-h*.72,w*.6,h*.1);
+  c.fillStyle='#6e4f30';c.fillRect(-w*.38,-h*.48,w*.76,h*.12);
+  c.fillStyle='#3d2c18';c.fillRect(-w*.34,-h*.36,w*.09,h*.36);c.fillRect(w*.25,-h*.36,w*.09,h*.36)}
  c.restore();
 }
 function bar(x,y,w,v,color,label){
@@ -157,9 +162,9 @@ function draw(){
    g.addColorStop(0,'rgba(255,190,100,.5)');g.addColorStop(1,'rgba(255,190,100,0)');
    c.fillStyle=g;c.beginPath();c.arc(x,y-size*.55,size*.55,0,7);c.fill();
    c.fillStyle='#ffb25a';c.beginPath();c.ellipse(x,y-size*.55,size*.035,size*.07,0,0,7);c.fill()});
-  else if(['barrel','crate','table','plant','shelf','shelf','chair','pew'].includes(sp.kind))
-   drawSprite(c,p,sp,zbuf,(x,y,size)=>drawProp(c,x,y,size,sp.kind));
-  else drawSprite(c,p,sp,zbuf,(x,y,size)=>drawPickup(c,x,y-size*.3,sp.kind,time));
+  else if(['barrel','crate','table','plant','shelf','chair','pew','counter','valve','window','glass','bell'].includes(sp.kind))
+   drawSprite(c,p,sp,zbuf,(x,y,size)=>drawProp(c,x,y,['counter','valve','window','glass','bell'].includes(sp.kind)?size*1.25:size,sp.kind));
+  else drawSprite(c,p,sp,zbuf,(x,y,size)=>drawPickup(c,x,y-size*.3,sp.kind,time,Math.max(.45,Math.min(1.6,size/300))));
  }
  c.restore();
  if(state==='play')drawLantern(c,lit,time,Math.sin(time*7)*4);
@@ -210,9 +215,9 @@ function draw(){
   drawMonster(c,{x:640,y:300},time,.96);
   c.fillStyle='#e8ddc4';c.font='700 84px Georgia,serif';c.fillText('THE WICK IS OUT',640,560);
   c.font='italic 25px Georgia,serif';c.fillStyle='#c9b896';c.fillText('It wears your light now. Click to try again.',640,612)}
- if(state==='escape'){c.fillStyle='rgba(10,18,28,.55)';c.fillRect(0,0,1280,720);c.textAlign='center';
+ if(state==='escape'){c.fillStyle='rgba(8,14,22,.82)';c.fillRect(0,0,1280,720);c.textAlign='center';
   const g=c.createRadialGradient(640,180,20,640,180,520);
-  g.addColorStop(0,'rgba(220,240,255,.85)');g.addColorStop(1,'rgba(220,240,255,0)');
+  g.addColorStop(0,'rgba(220,240,255,.45)');g.addColorStop(1,'rgba(220,240,255,0)');
   c.fillStyle=g;c.fillRect(0,0,1280,720);
   c.fillStyle='#eef6ff';c.font='700 84px Georgia,serif';c.fillText('YOU ESCAPED',640,420);
   c.font='italic 26px Georgia,serif';c.fillStyle='#c9d8e8';
@@ -221,8 +226,8 @@ function draw(){
   if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
 }
 if(shot){state='play';
- if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=6.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
- if(shot==='2'){loadZone(1);p.x=5.5;p.y=8.5;p.angle=-.35;monster.x=8.5;monster.y=5.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
+ if(shot==='1'){loadZone(0);p.x=1.5;p.y=9.5;p.angle=-.12;monster.x=6.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
+ if(shot==='2'){loadZone(1);p.x=5.5;p.y=8.5;p.angle=-.35;monster.x=11.5;monster.y=6.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
  if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;items.forEach(i=>{if(i.kind==='key')i.taken=true});msg='Pemberat lonceng. Ke pintu, cepat.'}
  if(shot==='4'){loadZone(4);items=[];state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
  msgT=99;draw();
