@@ -34,6 +34,9 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  c.fillStyle=g;c.fillRect(0,0,1280,360);
  g=c.createLinearGradient(0,360,0,720);g.addColorStop(0,'#241a12');g.addColorStop(1,'#0a0705');
  c.fillStyle=g;c.fillRect(0,360,1280,360);
+ // ceiling beams
+ c.fillStyle='rgba(30,20,12,.85)';
+ for(let i=0;i<5;i++){const y=40+i*i*9;c.fillRect(0,y,1280,7+i*2)}
  // floor boards perspective lines
  c.strokeStyle='rgba(255,210,150,.06)';c.lineWidth=2;
  for(let i=-8;i<=8;i++){c.beginPath();c.moveTo(640+i*36,360);c.lineTo(640+i*220,720);c.stroke()}
