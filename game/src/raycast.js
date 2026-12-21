@@ -42,13 +42,13 @@ export function drawScene(c,map,p,tex,lit,oil,t){
   const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
   let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
   const shade=Math.max(0,1-rowDist/(lit?4.2:1.3));
-  for(let x=0;x<1280;x+=16){
+  for(let x=0;x<1280;x+=8){
    const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
    const beam=(ty%4===0)?.45:((tx+ty)%2===0)?.8:.62;
    const v=Math.floor(46*shade*beam);
    c.fillStyle=`rgb(${v+6},${Math.floor(v*.72)+4},${Math.floor(v*.48)+3})`;
-   c.fillRect(x,y-4,16,4);
-   fx+=stepX*16;fy+=stepY*16;
+   c.fillRect(x,y-4,8,4);
+   fx+=stepX*8;fy+=stepY*8;
   }
  }
  // floor casting: boards move with the player, anchored to the walls
@@ -57,13 +57,13 @@ export function drawScene(c,map,p,tex,lit,oil,t){
   const stepX=rowDist*2*planeX/1280,stepY=rowDist*2*planeY/1280;
   let fx=p.x+rowDist*(dirX-planeX),fy=p.y+rowDist*(dirY-planeY);
   const shade=Math.max(0,1-rowDist/(lit?4.6:1.4));
-  for(let x=0;x<1280;x+=16){
+  for(let x=0;x<1280;x+=8){
    const tx=Math.floor(fx*2),ty=Math.floor(fy*2);
    const board=((tx+ty)%2===0)?1:.72;
    const v=Math.floor(58*shade*board);
    c.fillStyle=`rgb(${v+8},${Math.floor(v*.72)+5},${Math.floor(v*.45)+3})`;
-   c.fillRect(x,y,16,4);
-   fx+=stepX*16;fy+=stepY*16;
+   c.fillRect(x,y,8,4);
+   fx+=stepX*8;fy+=stepY*8;
   }
  }
  // dust motes in lantern light
@@ -118,8 +118,8 @@ export function drawLantern(c,lit,t,bob){
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
  // simple fist wrapped around the handle
- c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(215,200);c.quadraticCurveTo(130,30,52,-78);c.lineTo(92,-104);c.quadraticCurveTo(155,-6,275,170);c.closePath();c.fill();
- c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(52,-80);c.lineTo(88,-104);c.lineTo(100,-80);c.lineTo(66,-56);c.closePath();c.fill();
+ c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(215,200);c.quadraticCurveTo(120,20,26,-92);c.lineTo(66,-118);c.quadraticCurveTo(140,-16,275,170);c.closePath();c.fill();
+ c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(26,-94);c.lineTo(62,-118);c.lineTo(76,-94);c.lineTo(42,-70);c.closePath();c.fill();
  // fingers curled over the handle bar, thumb below it
  c.strokeStyle='#dcb98f';c.lineWidth=15;c.lineCap='round';
  for(let i=0;i<4;i++){c.beginPath();c.moveTo(-26+i*17,-118);c.quadraticCurveTo(-28+i*17,-96,-20+i*17,-84);c.stroke()}
