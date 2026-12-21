@@ -169,7 +169,7 @@ function draw(){
    const g=c.createRadialGradient(x,y-size*.3,4,x,y-size*.3,size*.7);
    g.addColorStop(0,'rgba(255,200,110,.4)');g.addColorStop(1,'rgba(255,200,110,0)');
    c.fillStyle=g;c.beginPath();c.arc(x,y-size*.3,size*.7,0,7);c.fill()});
-  else if(sp.kind==='sconce')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
+  else if(sp.kind==='sconce')drawSprite(c,p,sp,Array(320).fill(99),(x,y,size)=>{
    const g=c.createRadialGradient(x,y-size*.55,4,x,y-size*.55,size*.55);
    g.addColorStop(0,'rgba(255,190,100,.5)');g.addColorStop(1,'rgba(255,190,100,0)');
    c.fillStyle=g;c.beginPath();c.arc(x,y-size*.55,size*.55,0,7);c.fill();
