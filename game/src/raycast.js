@@ -99,7 +99,7 @@ export function drawSprite(c,p,obj,zbuf,drawFn){
  drawFn(screenX,360+size*.5,size,dist);
 }
 export function drawLantern(c,lit,t,bob){
- c.save();c.translate(1105,470+bob);c.scale(.55,.55);c.rotate(Math.sin(t*1.8)*.03);
+ c.save();c.translate(1105,430+bob);c.scale(.55,.55);c.rotate(Math.sin(t*1.8)*.03);
  c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(0,118,120,20,0,0,7);c.fill();
  c.strokeStyle='#2a2f38';c.lineWidth=13;c.beginPath();c.arc(0,-88,52,Math.PI,0);c.stroke(); // handle
  c.fillStyle='#171c26';c.fillRect(-58,-92,116,20); // cap
@@ -119,13 +119,9 @@ export function drawLantern(c,lit,t,bob){
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
 
  // model design: sleeve broad at edge tapered, wrist narrower, cuff overlaps wrist
- c.fillStyle='#222522';c.beginPath();c.moveTo(190,560);c.quadraticCurveTo(130,260,38,2);c.lineTo(112,-30);c.quadraticCurveTo(190,240,330,470);c.lineTo(330,560);c.closePath();c.fill();
- c.fillStyle='#805b48';c.beginPath();c.moveTo(28,-30);c.quadraticCurveTo(-44,-44,-46,-104);c.quadraticCurveTo(-32,-146,10,-144);c.quadraticCurveTo(46,-132,40,-84);c.quadraticCurveTo(38,-48,58,-30);c.closePath();c.fill();
- c.fillStyle='#171b19';c.beginPath();c.moveTo(20,-28);c.lineTo(96,-58);c.lineTo(112,-30);c.lineTo(38,2);c.closePath();c.fill();
- // handle legs visible both sides, middle hidden by fist
- c.strokeStyle='#59544a';c.lineWidth=10;c.lineCap='round';
- c.beginPath();c.arc(0,-88,52,Math.PI,Math.PI*1.32);c.stroke();
- c.beginPath();c.arc(0,-88,52,-Math.PI*.32,0);c.stroke();
+ c.fillStyle='#222522';c.beginPath();c.moveTo(190,560);c.quadraticCurveTo(120,300,28,60);c.lineTo(110,10);c.quadraticCurveTo(190,260,330,470);c.lineTo(330,560);c.closePath();c.fill();
+ c.fillStyle='#805b48';c.beginPath();c.moveTo(36,60);c.lineTo(18,-10);c.quadraticCurveTo(-30,-30,-34,-78);c.quadraticCurveTo(-20,-112,22,-110);c.quadraticCurveTo(58,-96,52,-40);c.lineTo(104,20);c.closePath();c.fill();
+ c.fillStyle='#171b19';c.beginPath();c.moveTo(24,52);c.lineTo(104,8);c.lineTo(122,34);c.lineTo(42,80);c.closePath();c.fill();
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();
