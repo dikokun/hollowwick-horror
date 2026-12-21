@@ -119,7 +119,7 @@ export function drawLantern(c,lit,t,bob){
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
  // sleeve runs off the bottom-right corner, simple fist on the handle
  c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(420,420);c.quadraticCurveTo(190,90,44,-96);c.lineTo(92,-132);c.quadraticCurveTo(240,40,520,330);c.closePath();c.fill();
- c.fillStyle='#dcb98f';c.beginPath();c.ellipse(28,-112,42,26,-.3,0,7);c.fill();
+ c.fillStyle='#dcb98f';c.beginPath();c.ellipse(0,-108,34,22,0,0,7);c.fill();
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();
