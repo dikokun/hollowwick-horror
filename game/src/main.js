@@ -61,7 +61,7 @@ function update(dt){
  const md=Math.hypot(p.x-monster.x,p.y-monster.y);
  const looking=los(map,p.x,p.y,monster.x,monster.y)&&md<6&&Math.abs(((Math.atan2(monster.y-p.y,monster.x-p.x)-p.angle+Math.PI*3)%(Math.PI*2))-Math.PI)<.5;
  sanity=Math.max(0,Math.min(100,sanity+dt*(nearCandle?14:looking?-9:lit?-1.2:-4)));
- if(sanity<=0){hearts--;sanity=55;sting();trauma=1;msg='Your mind slipped. It heard.';msgT=3;
+ if(sanity<=0){hearts--;sanity=55;sting();trauma=1;msg='Your mind slipped. It heard.';msgT=3;monster.state='hunt';monster.tx=p.x;monster.ty=p.y;
   if(hearts<=0)state='dead'}
  // monster: drift / suspicion / hunt; light and noise attract, dousing hides
  const senses=los(map,monster.x,monster.y,p.x,p.y)&&((lit&&md<6.5)||md<(running?3.2:1.4))&&!nearCandle;
@@ -72,7 +72,8 @@ function update(dt){
   if(monster.timer<=0){monster.timer=3+Math.random()*3;
    monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8}}
  const mdx=monster.tx-monster.x,mdy=monster.ty-monster.y,mdl=Math.hypot(mdx,mdy);
- if(mdl>.15)moveEntity(monster,mdx/mdl*ms*dt,mdy/mdl*ms*dt,map,.3);
+ if(mdl>.15){const mx=monster.x,my=monster.y;moveEntity(monster,mdx/mdl*ms*dt,mdy/mdl*ms*dt,map,.3);
+   if(items.some(it=>['barrel','crate','table','shelf','pew','chair'].includes(it.kind)&&Math.hypot(monster.x-it.x,monster.y-it.y)<.45)){monster.x=mx;monster.y=my}}
  else if(monster.state==='suspicion')monster.state='drift';
  heartbeat(Math.max(0,1-md/8),dt);
  if(md<.62){hearts--;sting();trauma=1;monster.state='drift';
