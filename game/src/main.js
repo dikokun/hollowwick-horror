@@ -6,7 +6,7 @@ import{startAudio,setMuted,heartbeat,sting,pickup,doorSound,step}from'./audio.js
 const cv=document.getElementById('game'),c=cv.getContext('2d');
 const shot=new URLSearchParams(location.search).get('shot');
 let state='title',zone=0,hearts=3,oil=100,sanity=100,stamina=100,hasKey=false,lit=true,notes=0;
-let msg='',msgT=0,trauma=0,time=0,paused=false,muted=false,stepT=0,best=+(localStorage.getItem('hollowwick-best')||0);
+let msg='',msgT=0,trauma=0,time=0,paused=false,muted=false,stepT=0,hitT=0,best=+(localStorage.getItem('hollowwick-best')||0);
 let p={x:1.5,y:1.5,angle:0},monster={x:8,y:5,state:'drift',tx:8,ty:5,timer:0,seen:0},items=[],tex=null;
 const keys={};
 function cellAt(map,x,y){const r=map.rows[Math.floor(y)];return r?r[Math.floor(x)]:'#'}
@@ -24,7 +24,7 @@ function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[]
   if(ch==='.'&&(x*11+y*17+i*5)%3===0)items.push({x:x+.5,y:y+.5,kind:[['shelf','table','chair','crate'],['barrel','crate','barrel','table'],['pew','pew','table','crate'],['plant','plant','table','crate'],['crate','barrel','table','crate']][i][(x+y)%4]});
  })});
  msg=map.sub;msgT=4}
-function reset(){hearts=3;oil=100;sanity=100;notes=0;lit=true;loadZone(0);state='play'}
+function reset(){hearts=3;oil=100;sanity=100;stamina=100;notes=0;lit=true;paused=false;hitT=0;trauma=0;loadZone(0);state='play'}
 addEventListener('keydown',e=>{if([' ','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault();
  keys[e.key.toLowerCase()]=true;startAudio();
  if(e.key.toLowerCase()==='f'&&state==='play'&&oil>0)lit=!lit;
@@ -87,7 +87,8 @@ function update(dt){
    if(items.some(it=>['barrel','crate','table','plant','shelf','chair','pew','counter','valve','bell'].includes(it.kind)&&Math.hypot(monster.x-it.x,monster.y-it.y)<.45)){monster.x=mx;monster.y=my}}
  else if(monster.state==='suspicion')monster.state='drift';
  heartbeat(Math.max(0,1-md/8),dt);
- if(md<.62){hearts--;sting();trauma=1;monster.state='drift';
+ hitT=Math.max(0,hitT-dt);
+ if(md<.62&&hitT<=0){hearts--;hitT=1.5;sting();trauma=1;monster.state='drift';
   monster.tx=1.5;monster.ty=1.5;monster.timer=4;
   if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
  for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
