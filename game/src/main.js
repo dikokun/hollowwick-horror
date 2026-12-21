@@ -1,88 +1,177 @@
-// HOLLOWWICK — you are the last lamplighter. The thing in the dark wants your light.
-import{ZONES,collides}from'./world.js';
-import{makeMonster,updateMonster}from'./monster.js';
-import{drawRoom,drawPickup,drawPlayer,drawMonster,lightMask,drawHUD,vignette}from'./render.js';
+// HOLLOWWICK — first-person survival horror. Light attracts it; darkness hides you.
+import{MAPS}from'./maps.js';
+import{wallTexture,drawScene,drawSprite,drawLantern}from'./raycast.js';
+import{drawMonster,drawPickup,vignette}from'./render.js';
 import{startAudio,setMuted,heartbeat,sting,pickup,doorSound,step}from'./audio.js';
 const cv=document.getElementById('game'),c=cv.getContext('2d');
 const shot=new URLSearchParams(location.search).get('shot');
-let state='title',stamina=100,notes=0,paused=false,muted=false,best=+(localStorage.getItem('hollowwick-best')||0),zone=0,hearts=3,oil=100,hasKey=false,lit=true,msg='',msgT=0,trauma=0,stepT=0,time=0;
-let p={x:150,y:360,angle:0},monster=null,items=[];
-const keys={},mouse={x:900,y:360};
-function loadZone(i){zone=i;const z=ZONES[i];p.x=z.spawn[0];p.y=z.spawn[1];monster=makeMonster(z);
- items=[...z.oil.map(o=>({x:o[0],y:o[1],kind:'oil'})),{x:z.key[0],y:z.key[1],kind:'key'}];if(i<4)items.push({x:200+i*260,y:150+((i*173)%420),kind:'note'});hasKey=false;msg=z.sub;msgT=4}
-function reset(){hearts=3;oil=100;lit=true;loadZone(0);state='play'}
-addEventListener('keydown',e=>{if([' ','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault();keys[e.key.toLowerCase()]=true;startAudio();
+let state='title',zone=0,hearts=3,oil=100,sanity=100,stamina=100,hasKey=false,lit=true,notes=0;
+let msg='',msgT=0,trauma=0,time=0,paused=false,muted=false,stepT=0,best=+(localStorage.getItem('hollowwick-best')||0);
+let p={x:1.5,y:1.5,angle:0},monster={x:8,y:5,state:'drift',tx:8,ty:5,timer:0,seen:0},items=[],tex=null;
+const keys={};
+function cellAt(map,x,y){const r=map.rows[Math.floor(y)];return r?r[Math.floor(x)]:'#'}
+function solid(map,x,y){const ch=cellAt(map,x,y);return ch==='#'||ch==='D'}
+function loadZone(i){zone=i;const map=MAPS[i];tex=wallTexture(map.wall);items=[];hasKey=false;
+ map.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
+  if(ch==='P'){p.x=x+.5;p.y=y+.5;p.angle=0}
+  if(ch==='M'){monster.x=x+.5;monster.y=y+.5;monster.state='drift'}
+  if(ch==='K')items.push({x:x+.5,y:y+.5,kind:'key'});
+  if(ch==='O')items.push({x:x+.5,y:y+.5,kind:'oil'});
+  if(ch==='N')items.push({x:x+.5,y:y+.5,kind:'note'});
+  if(ch==='C')items.push({x:x+.5,y:y+.5,kind:'candle'});
+ })});
+ msg=map.sub;msgT=4}
+function reset(){hearts=3;oil=100;sanity=100;notes=0;lit=true;loadZone(0);state='play'}
+addEventListener('keydown',e=>{if([' ','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault();
+ keys[e.key.toLowerCase()]=true;startAudio();
+ if(e.key.toLowerCase()==='f'&&state==='play'&&oil>0)lit=!lit;
  if(e.key.toLowerCase()==='p'&&state==='play')paused=!paused;
- if(e.key.toLowerCase()==='m')muted=!muted;setMuted(muted);
- if(e.key.toLowerCase()==='f'&&state==='play')lit=!lit;
+ if(e.key.toLowerCase()==='m'){muted=!muted;setMuted(muted)}
  if((e.key===' '||e.key==='Enter')&&state!=='play')reset()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)*1280/r.width;mouse.y=(e.clientY-r.top)*720/r.height});
-cv.addEventListener('click',()=>{startAudio();if(state!=='play')reset()});
+cv.addEventListener('mousemove',e=>{if(state==='play')p.angle+=(e.movementX||0)*.0026});
+cv.addEventListener('click',()=>{startAudio();if(state!=='play')reset();else cv.requestPointerLock&&cv.requestPointerLock()});
+function moveEntity(e,dx,dy,map,r=.22){
+ if(!solid(map,e.x+dx+Math.sign(dx)*r,e.y))e.x+=dx;
+ if(!solid(map,e.x,e.y+dy+Math.sign(dy)*r))e.y+=dy;
+}
+function los(map,x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1);
+ for(let t=.06;t<.94;t+=.05/d){if(solid(map,x1+(x2-x1)*t,y1+(y2-y1)*t))return false}return true}
 function update(dt){
- if(paused)return;
- time+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg=''}
+ if(paused)return;time+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg=''}
  if(state!=='play')return;
- const z=ZONES[zone],running=keys['shift']&&stamina>2,speed=running?238:158;
+ const map=MAPS[zone];
+ if(keys['arrowleft']||keys['q'])p.angle-=1.9*dt;
+ if(keys['arrowright']||keys['e'])p.angle+=1.9*dt;
+ const running=keys['shift']&&stamina>2,speed=running?3.1:2.0;
  stamina=Math.max(0,Math.min(100,stamina+(running?-26:15)*dt));
- let dx=(keys['d']?1:0)-(keys['a']?1:0),dy=(keys['s']?1:0)-(keys['w']?1:0);
- const len=Math.hypot(dx,dy)||1;
- if(dx||dy){const nx=p.x+dx/len*speed*dt,ny=p.y+dy/len*speed*dt;
-  if(!collides(z,nx,p.y))p.x=nx; if(!collides(z,p.x,ny))p.y=ny;
+ let f=(keys['w']?1:0)-(keys['s']?1:0),s=(keys['d']?1:0)-(keys['a']?1:0);
+ if(f||s){const len=Math.hypot(f,s);f/=len;s/=len;
+  const dx=(Math.cos(p.angle)*f-Math.sin(p.angle)*s)*speed*dt;
+  const dy=(Math.sin(p.angle)*f+Math.cos(p.angle)*s)*speed*dt;
+  moveEntity(p,dx,dy,map);
   stepT-=dt;if(stepT<=0){stepT=running?.27:.42;step(running)}}
- p.angle=Math.atan2(mouse.y-p.y,mouse.x-p.x);
- if(lit){oil-=dt*(running?2.5:1.9);if(oil<=0){oil=0;lit=false;msg='The torch died. Find oil.';msgT=3}}
- const d=updateMonster(monster,z,p,dt,lit,running&&(dx||dy),zone);
- heartbeat(Math.max(0,1-d/520),dt);
- if(d<46){hearts--;sting();trauma=1;monster.state='drift';monster.x=ZONES[zone].monster[0];monster.y=ZONES[zone].monster[1];
-  if(hearts<=0){state='dead'}else{msg='It took a heart of wick. Run.';msgT=3}}
- for(const it of items){if(!it.taken&&Math.hypot(p.x-it.x,p.y-it.y)<38){it.taken=true;pickup();
+ if(lit){oil-=dt*(running?2.5:1.9);if(oil<=0){oil=0;lit=false;msg='The lantern died. Find oil.';msgT=3}}
+ // sanity: darkness and looking at it drain you; candle safe-zones restore (tension/release)
+ const nearCandle=items.some(it=>it.kind==='candle'&&Math.hypot(p.x-it.x,p.y-it.y)<1.6);
+ const md=Math.hypot(p.x-monster.x,p.y-monster.y);
+ const looking=los(map,p.x,p.y,monster.x,monster.y)&&md<6&&Math.abs(((Math.atan2(monster.y-p.y,monster.x-p.x)-p.angle+Math.PI*3)%(Math.PI*2))-Math.PI)<.5;
+ sanity=Math.max(0,Math.min(100,sanity+dt*(nearCandle?14:looking?-9:lit?-1.2:-4)));
+ if(sanity<=0){hearts--;sanity=55;sting();trauma=1;msg='Your mind slipped. It heard.';msgT=3;
+  if(hearts<=0)state='dead'}
+ // monster: drift / suspicion / hunt; light and noise attract, dousing hides
+ const senses=los(map,monster.x,monster.y,p.x,p.y)&&((lit&&md<6.5)||md<(running?3.2:1.4))&&!nearCandle;
+ if(senses){monster.state='hunt';monster.tx=p.x;monster.ty=p.y;monster.seen=2.4}
+ else if(monster.state==='hunt'){monster.seen-=dt;if(monster.seen<=0)monster.state='suspicion'}
+ let ms=(monster.state==='hunt'?2.25:monster.state==='suspicion'?1.35:.65)*(1+zone*.07);
+ if(monster.state==='drift'){monster.timer-=dt;
+  if(monster.timer<=0){monster.timer=3+Math.random()*3;
+   monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8}}
+ const mdx=monster.tx-monster.x,mdy=monster.ty-monster.y,mdl=Math.hypot(mdx,mdy);
+ if(mdl>.15)moveEntity(monster,mdx/mdl*ms*dt,mdy/mdl*ms*dt,map,.3);
+ else if(monster.state==='suspicion')monster.state='drift';
+ heartbeat(Math.max(0,1-md/8),dt);
+ if(md<.62){hearts--;sting();trauma=1;monster.state='drift';
+  const m=MAPS[zone];m.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{if(ch==='M'){monster.x=x+.5;monster.y=y+.5}})});
+  if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
+ for(const it of items){if(!it.taken&&it.kind!=='candle'&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
+  it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
-  else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the torch and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
-  else{hasKey=true;msg='The brass key. The door, quickly.'}msgT=3}}
- if(hasKey&&Math.abs(p.x-640)<62&&p.y<86){doorSound();
-  if(zone>=ZONES.length-1){state='escape';best=Math.max(best,hearts);localStorage.setItem('hollowwick-best',best)}else loadZone(zone+1)}
+  else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the lantern and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
+  else{hasKey=true;msg='The brass key. The door, quickly.'}
+  msgT=3.4}}
+ // exit door cell
+ const doorY=MAPS[zone].rows.length-1;
+ if(hasKey&&Math.hypot(p.x-7.5,p.y-(doorY-.4))<.9){doorSound();
+  if(zone>=MAPS.length-1){state='escape';best=Math.max(best,hearts);localStorage.setItem('hollowwick-best',best)}
+  else loadZone(zone+1)}
  trauma=Math.max(0,trauma-dt*1.4);
 }
+function bar(x,y,w,v,color,label){
+ c.fillStyle='rgba(5,6,10,.66)';c.fillRect(x-8,y-20,w+16,42);
+ c.fillStyle='#e8ddc4';c.font='700 13px Georgia,serif';c.textAlign='left';c.fillText(label,x,y-5);
+ c.fillStyle='#141a24';c.fillRect(x,y,w,13);
+ c.fillStyle=color;c.fillRect(x,y,w*Math.max(0,Math.min(100,v))/100,13);
+ c.strokeStyle='rgba(255,227,176,.55)';c.lineWidth=1.5;c.strokeRect(x,y,w,13);
+}
 function draw(){
- const z=ZONES[zone];
+ const map=MAPS[zone];
  c.save();
  if(trauma>0){const s=trauma*trauma*16;c.translate(Math.sin(time*47)*s,Math.cos(time*39)*s)}
- drawRoom(c,z,time);
- for(const it of items)if(!it.taken)drawPickup(c,it.x,it.y,it.kind,time);
- drawMonster(c,monster,time);
- drawPlayer(c,p,time);
+ const zbuf=drawScene(c,map,p,tex,lit,oil,time);
+ const sprites=[...items.filter(i=>!i.taken),{x:monster.x,y:monster.y,kind:'monster'}]
+  .sort((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)-Math.hypot(a.x-p.x,a.y-p.y));
+ for(const sp of sprites){
+  if(sp.kind==='monster')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
+   c.save();c.translate(x,y-size*.62);c.scale(size/230,size/230);c.translate(-sp.x*0,-0);
+   drawMonster(c,{x:0,y:0},time,Math.min(1,2.2/Math.max(1,size/160)));c.restore()});
+  else if(sp.kind==='candle')drawSprite(c,p,sp,zbuf,(x,y,size)=>{
+   drawPickup(c,x,y-size*.28,'oil',time);
+   const g=c.createRadialGradient(x,y-size*.3,4,x,y-size*.3,size*.7);
+   g.addColorStop(0,'rgba(255,200,110,.4)');g.addColorStop(1,'rgba(255,200,110,0)');
+   c.fillStyle=g;c.beginPath();c.arc(x,y-size*.3,size*.7,0,7);c.fill()});
+  else drawSprite(c,p,sp,zbuf,(x,y,size)=>drawPickup(c,x,y-size*.3,sp.kind,time));
+ }
  c.restore();
- lightMask(c,p,lit,oil,time);
- vignette(c,state==='dead'?1:hearts===1?.55:0);
- if(state==='play')drawHUD(c,{zoneName:z.name,hearts,oil,hasKey,msg,stamina});
- if(state==='title'&&!shot){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';
+ drawLantern(c,lit,time,Math.sin(time*7)*4);
+ vignette(c,state==='dead'?1:hearts===1?.5:0);
+ if(sanity<35&&state==='play'){c.fillStyle=`rgba(90,10,20,${.16+Math.sin(time*5)*.07})`;c.fillRect(0,0,1280,720)}
+ // HUD
+ c.textAlign='left';c.fillStyle='rgba(5,6,10,.66)';c.fillRect(24,22,372,92);
+ c.strokeStyle='rgba(255,178,90,.4)';c.lineWidth=2;c.strokeRect(24,22,372,92);
+ c.fillStyle='#ffe3b0';c.font='700 27px Georgia,serif';c.fillText('HOLLOWWICK',42,58);
+ c.font='16px Georgia,serif';c.fillStyle='#c9b896';
+ c.fillText(map.name+'  ·  NOTES '+notes+'/4',42,84);
+ for(let i=0;i<3;i++){c.fillStyle=i<hearts?'#c23a3a':'#2a2f3a';c.beginPath();
+  const x=300+i*34,y=66;c.moveTo(x,y+9);c.bezierCurveTo(x-16,y-9,x-4,y-20,x,y-8);c.bezierCurveTo(x+4,y-20,x+16,y-9,x,y+9);c.fill()}
+ bar(42,640,240,oil,oil>25?'#ffb25a':'#c23a3a','LANTERN OIL');
+ bar(42,692,240,sanity,'#9a7fd4','SANITY');
+ bar(998,640,240,stamina,'#7fa88b','STAMINA');
+ // minimap
+ c.fillStyle='rgba(5,6,10,.7)';c.fillRect(1076,22,180,132);
+ c.strokeStyle='rgba(255,178,90,.4)';c.strokeRect(1076,22,180,132);
+ map.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
+  if(ch==='#'){c.fillStyle='#3a4356';c.fillRect(1084+x*10,30+y*10,9,9)}
+  if(ch==='D'){c.fillStyle='#ffb25a';c.fillRect(1084+x*10,30+y*10,9,9)}})});
+ c.fillStyle='#ffe3b0';c.beginPath();c.arc(1084+p.x*10,30+p.y*10,4,0,7);c.fill();
+ c.strokeStyle='#ffe3b0';c.beginPath();c.moveTo(1084+p.x*10,30+p.y*10);
+ c.lineTo(1084+(p.x+Math.cos(p.angle)*.8)*10,30+(p.y+Math.sin(p.angle)*.8)*10);c.stroke();
+ c.textAlign='right';c.font='700 21px Georgia,serif';c.fillStyle='#ffe3b0';
+ c.fillText(hasKey?'KEY HELD — REACH THE DOOR':'FIND THE BRASS KEY',1058,50);
+ c.font='15px Georgia,serif';c.fillStyle='#c9b896';
+ c.fillText('WASD move · mouse look · SHIFT run · F douse lantern',1058,76);
+ if(msg){c.textAlign='center';c.font='italic 24px Georgia,serif';
+  c.fillStyle='rgba(232,221,196,.94)';c.fillText(msg,640,600)}
+ if(paused&&state==='play'){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';
+  c.fillStyle='#ffe3b0';c.font='700 64px Georgia,serif';c.fillText('PAUSED',640,340);
+  c.font='21px Georgia,serif';c.fillStyle='#c9b896';c.fillText('P resume · M mute · F douse lantern',640,398)}
+ if(state==='title'&&!shot){c.fillStyle='rgba(3,4,8,.74)';c.fillRect(0,0,1280,720);c.textAlign='center';
   c.fillStyle='#ffe3b0';c.font='700 96px Georgia,serif';c.fillText('HOLLOWWICK',640,270);
   c.fillStyle='#c9b896';c.font='italic 27px Georgia,serif';
   c.fillText('You are the last lamplighter. The thing in the dark wants your light.',640,330);
   c.font='21px Georgia,serif';c.fillStyle='#e8ddc4';
-  c.fillText('Find the brass key in each of 5 rooms. Douse the torch to hide — blind.',640,400);
-  c.fillText('WASD move · mouse aim · SHIFT run · F douse torch',640,442);
-  c.fillStyle='#ffb25a';c.font='700 27px Georgia,serif';c.fillText('CLICK TO LIGHT THE TORCH',640,530)}
- if(paused&&state==='play'){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';c.fillStyle='#ffe3b0';c.font='700 64px Georgia,serif';c.fillText('PAUSED',640,340);c.font='21px Georgia,serif';c.fillStyle='#c9b896';c.fillText('P resume · M mute · F douse torch',640,398)}
+  c.fillText('Find the brass key in each of 5 rooms. Douse the lantern to hide — blind.',640,400);
+  c.fillText('WASD move · mouse look · SHIFT run · F douse lantern',640,442);
+  c.fillStyle='#ffb25a';c.font='700 27px Georgia,serif';c.fillText('CLICK TO LIGHT THE LANTERN',640,530)}
  if(state==='dead'){c.fillStyle='rgba(40,2,2,.66)';c.fillRect(0,0,1280,720);c.textAlign='center';
   drawMonster(c,{x:640,y:300},time,.96);
   c.fillStyle='#e8ddc4';c.font='700 84px Georgia,serif';c.fillText('THE WICK IS OUT',640,560);
   c.font='italic 25px Georgia,serif';c.fillStyle='#c9b896';c.fillText('It wears your light now. Click to try again.',640,612)}
  if(state==='escape'){c.fillStyle='rgba(10,18,28,.55)';c.fillRect(0,0,1280,720);c.textAlign='center';
-  const g=c.createRadialGradient(640,180,20,640,180,520);g.addColorStop(0,'rgba(220,240,255,.85)');g.addColorStop(1,'rgba(220,240,255,0)');
+  const g=c.createRadialGradient(640,180,20,640,180,520);
+  g.addColorStop(0,'rgba(220,240,255,.85)');g.addColorStop(1,'rgba(220,240,255,0)');
   c.fillStyle=g;c.fillRect(0,0,1280,720);
   c.fillStyle='#eef6ff';c.font='700 84px Georgia,serif';c.fillText('YOU ESCAPED',640,420);
   c.font='italic 26px Georgia,serif';c.fillStyle='#c9d8e8';
   c.fillText('Dawn. The manor keeps the dark — and whatever is still hungry in it.',640,478);
-  c.font='21px Georgia,serif';c.fillText('Click to play again',640,540);c.font='17px Georgia,serif';if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
+  c.font='21px Georgia,serif';c.fillText('Click to play again',640,540);
+  if(best>0)c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
 }
-// Deterministic screenshot scenes (?shot=1..4): real renders of the game's own code.
 if(shot){state='play';
- if(shot==='1'){loadZone(0);p.x=300;p.y=430;p.angle=-.25;monster.x=700;monster.y=350;oil=82;msg='It is standing where the light ends.'}
- if(shot==='2'){loadZone(1);p.x=470;p.y=470;p.angle=-1.1;monster.x=760;monster.y=250;oil=38;hearts=2;msg='Oil is almost gone. It can smell the flame.'}
- if(shot==='3'){loadZone(2);p.x=640;p.y=520;p.angle=-Math.PI/2;monster.x=640;monster.y=300;oil=64;hasKey=true;msg='The brass key. The door, quickly.'}
- if(shot==='4'){loadZone(4);state='escape';p.x=300;p.y=560;p.angle=-Math.PI/2;monster.x=430;monster.y=430;oil=38}
- if(shot==='4')msg='';msgT=99;draw();
+ if(shot==='1'){loadZone(0);p.x=1.5;p.y=8.5;p.angle=-.18;monster.x=8.5;monster.y=8.5;oil=82;msg='It is standing where the light ends.'}
+ if(shot==='2'){loadZone(1);p.x=1.5;p.y=9.5;p.angle=-.15;monster.x=8.5;monster.y=9.5;oil=34;hearts=2;sanity=58;msg='Oil is almost gone. It can smell the flame.'}
+ if(shot==='3'){loadZone(2);p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;monster.x=7.5;monster.y=5.5;oil=64;hasKey=true;msg='The brass key. The door, quickly.'}
+ if(shot==='4'){loadZone(4);state='escape';p.x=7.5;p.y=8.5;p.angle=-Math.PI/2;oil=38;msg=''}
+ msgT=99;draw();
 }else{loadZone(0);let last=performance.now();
  (function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)})(last)}
