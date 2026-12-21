@@ -77,7 +77,7 @@ function update(dt){
  if(md<.62){hearts--;sting();trauma=1;monster.state='drift';
   const m=MAPS[zone];m.rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{if(ch==='M'){monster.x=x+.5;monster.y=y+.5}})});
   if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
- for(const it of items){if(!it.taken&&it.kind!=='candle'&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
+ for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
   it.taken=true;pickup();
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
   else if(it.kind==='note'){notes++;msg=['Note: "It counts the flames. Do not be the brightest."','Note: "Oil in the cellar. Keys where the dead prayed."','Note: "Douse the lantern and it forgets your shape."','Note: "The bell rope is the way out. Do not ring it."'][notes-1]||'A note, too faded to read.'}
@@ -194,7 +194,7 @@ function draw(){
   c.fillStyle='#c9b896';c.font='italic 27px Georgia,serif';
   c.fillText('You are the last lamplighter. The thing in the dark wants your light.',640,330);
   c.font='21px Georgia,serif';c.fillStyle='#e8ddc4';
-  c.fillText('Find the brass key in each of 5 rooms. Douse the lantern to hide — blind.',640,400);
+  c.fillText('Take the bell weight in each room. Douse the lantern to hide — blind.',640,400);
   c.fillText('WASD move · mouse look · SHIFT run · F douse lantern',640,442);
   c.fillStyle='#ffb25a';c.font='700 27px Georgia,serif';c.fillText('CLICK TO LIGHT THE LANTERN',640,530)}
  if(state==='dead'){c.fillStyle='rgba(40,2,2,.66)';c.fillRect(0,0,1280,720);c.textAlign='center';
