@@ -120,8 +120,8 @@ export function drawLantern(c,lit,t,bob){
 
  // model design: sleeve broad at edge tapered, wrist narrower, cuff overlaps wrist
  c.fillStyle='#222522';c.beginPath();c.moveTo(190,560);c.quadraticCurveTo(120,300,28,60);c.lineTo(110,10);c.quadraticCurveTo(190,260,330,470);c.lineTo(330,560);c.closePath();c.fill();
- c.fillStyle='#805b48';c.beginPath();c.moveTo(36,60);c.lineTo(18,-10);c.quadraticCurveTo(-30,-30,-34,-78);c.quadraticCurveTo(-20,-112,22,-110);c.quadraticCurveTo(58,-96,52,-40);c.lineTo(104,20);c.closePath();c.fill();
- c.fillStyle='#171b19';c.beginPath();c.moveTo(24,52);c.lineTo(104,8);c.lineTo(122,34);c.lineTo(42,80);c.closePath();c.fill();
+ c.fillStyle='#805b48';c.beginPath();c.moveTo(36,20);c.lineTo(18,-50);c.quadraticCurveTo(-30,-70,-34,-118);c.quadraticCurveTo(-20,-152,22,-150);c.quadraticCurveTo(58,-136,52,-80);c.lineTo(104,-20);c.closePath();c.fill();
+ c.fillStyle='#171b19';c.beginPath();c.moveTo(24,12);c.lineTo(104,-32);c.lineTo(122,-6);c.lineTo(42,40);c.closePath();c.fill();
  // handle arc visible over fist grip
  c.strokeStyle='#59544a';c.lineWidth=10;c.lineCap='round';c.beginPath();c.arc(0,-88,52,Math.PI,0);c.stroke();
  // gauge
