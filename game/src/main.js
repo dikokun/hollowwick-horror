@@ -89,7 +89,7 @@ function update(dt){
  heartbeat(Math.max(0,1-md/8),dt);
  hitT=Math.max(0,hitT-dt);
  if(md<.62&&hitT<=0){hearts--;hitT=1.5;sting();trauma=1;monster.state='drift';
-  monster.tx=1.5;monster.ty=1.5;monster.timer=4;
+  monster.tx=1.5+Math.random()*13;monster.ty=1.5+Math.random()*8;monster.timer=4;
   if(hearts<=0)state='dead';else{msg='It took a heart of wick. Run.';msgT=3}}
  for(const it of items){if(!it.taken&&['key','oil','note'].includes(it.kind)&&!(it.kind==='oil'&&oil>92)&&Math.hypot(p.x-it.x,p.y-it.y)<.62){
   it.taken=true;pickup();
