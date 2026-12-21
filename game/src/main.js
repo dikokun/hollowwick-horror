@@ -50,7 +50,7 @@ function draw(){
  c.restore();
  lightMask(c,p,lit,oil,time);
  vignette(c,state==='dead'?1:hearts===1?.55:0);
- if(state==='play'||shot)drawHUD(c,{zoneName:z.name,hearts,oil,hasKey,msg});
+ if(state==='play')drawHUD(c,{zoneName:z.name,hearts,oil,hasKey,msg});
  if(state==='title'&&!shot){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';
   c.fillStyle='#ffe3b0';c.font='700 96px Georgia,serif';c.fillText('HOLLOWWICK',640,270);
   c.fillStyle='#c9b896';c.font='italic 27px Georgia,serif';
@@ -77,6 +77,6 @@ if(shot){state='play';
  if(shot==='2'){loadZone(1);p.x=470;p.y=470;p.angle=-1.1;monster.x=760;monster.y=250;oil=24;hearts=2;msg='Oil is almost gone. It can smell the flame.'}
  if(shot==='3'){loadZone(2);p.x=640;p.y=520;p.angle=-Math.PI/2;monster.x=640;monster.y=300;oil=64;hasKey=true;msg='The brass key. The door, quickly.'}
  if(shot==='4'){loadZone(4);state='escape';p.x=640;p.y=560;p.angle=-Math.PI/2;monster.x=430;monster.y=430;oil=38}
- msgT=99;draw();
+ if(shot==='4')msg='';msgT=99;draw();
 }else{loadZone(0);let last=performance.now();
  (function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)})(last)}
