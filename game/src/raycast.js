@@ -53,7 +53,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  }
  // dust motes in lantern light
  if(lit){c.fillStyle='rgba(255,220,170,.35)';
-  for(let i=0;i<64;i++){const dx=(i*173+Math.floor(p.x*90))%1280,dy=(i*97+Math.floor(p.y*60))%520+90;
+  for(let i=0;i<0;i++){const dx=(i*173+Math.floor(p.x*90))%1280,dy=(i*97+Math.floor(p.y*60))%520+90;
    c.fillRect(dx,dy,2,2)}}
  const fov=1.15,cols=320,colW=1280/cols,zbuf=[];
  const flick=1+Math.sin(t*11)*.03+Math.sin(t*23)*.018;
