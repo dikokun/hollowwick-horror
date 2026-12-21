@@ -2,22 +2,25 @@
 import{ZONES,collides}from'./world.js';
 import{makeMonster,updateMonster}from'./monster.js';
 import{drawRoom,drawPickup,drawPlayer,drawMonster,lightMask,drawHUD,vignette}from'./render.js';
-import{startAudio,heartbeat,sting,pickup,doorSound,step}from'./audio.js';
+import{startAudio,setMuted,heartbeat,sting,pickup,doorSound,step}from'./audio.js';
 const cv=document.getElementById('game'),c=cv.getContext('2d');
 const shot=new URLSearchParams(location.search).get('shot');
-let state='title',zone=0,hearts=3,oil=100,hasKey=false,lit=true,msg='',msgT=0,trauma=0,stepT=0,time=0;
+let state='title',paused=false,muted=false,best=+(localStorage.getItem('hollowwick-best')||0),zone=0,hearts=3,oil=100,hasKey=false,lit=true,msg='',msgT=0,trauma=0,stepT=0,time=0;
 let p={x:150,y:360,angle:0},monster=null,items=[];
 const keys={},mouse={x:900,y:360};
 function loadZone(i){zone=i;const z=ZONES[i];p.x=z.spawn[0];p.y=z.spawn[1];monster=makeMonster(z);
  items=[...z.oil.map(o=>({x:o[0],y:o[1],kind:'oil'})),{x:z.key[0],y:z.key[1],kind:'key'}];hasKey=false;msg=z.sub;msgT=4}
 function reset(){hearts=3;oil=100;lit=true;loadZone(0);state='play'}
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;startAudio();
+addEventListener('keydown',e=>{if([' ','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault();keys[e.key.toLowerCase()]=true;startAudio();
+ if(e.key.toLowerCase()==='p'&&state==='play')paused=!paused;
+ if(e.key.toLowerCase()==='m')muted=!muted;setMuted(muted);
  if(e.key.toLowerCase()==='f'&&state==='play')lit=!lit;
  if((e.key===' '||e.key==='Enter')&&state!=='play')reset()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)*1280/r.width;mouse.y=(e.clientY-r.top)*720/r.height});
 cv.addEventListener('click',()=>{startAudio();if(state!=='play')reset()});
 function update(dt){
+ if(paused)return;
  time+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg=''}
  if(state!=='play')return;
  const z=ZONES[zone],running=keys['shift'],speed=running?238:158;
@@ -36,7 +39,7 @@ function update(dt){
   if(it.kind==='oil'){oil=Math.min(100,oil+55);lit=true;msg='Oil. The flame stands up again.'}
   else{hasKey=true;msg='The brass key. The door, quickly.'}msgT=3}}
  if(hasKey&&Math.abs(p.x-640)<62&&p.y<86){doorSound();
-  if(zone>=ZONES.length-1)state='escape';else loadZone(zone+1)}
+  if(zone>=ZONES.length-1){state='escape';best=Math.max(best,hearts);localStorage.setItem('hollowwick-best',best)}else loadZone(zone+1)}
  trauma=Math.max(0,trauma-dt*1.4);
 }
 function draw(){
@@ -59,6 +62,7 @@ function draw(){
   c.fillText('Find the brass key in each of 5 rooms. Douse the torch to hide — blind.',640,400);
   c.fillText('WASD move · mouse aim · SHIFT run · F douse torch',640,442);
   c.fillStyle='#ffb25a';c.font='700 27px Georgia,serif';c.fillText('CLICK TO LIGHT THE TORCH',640,530)}
+ if(paused&&state==='play'){c.fillStyle='rgba(3,4,8,.72)';c.fillRect(0,0,1280,720);c.textAlign='center';c.fillStyle='#ffe3b0';c.font='700 64px Georgia,serif';c.fillText('PAUSED',640,340);c.font='21px Georgia,serif';c.fillStyle='#c9b896';c.fillText('P resume · M mute · F douse torch',640,398)}
  if(state==='dead'){c.fillStyle='rgba(40,2,2,.66)';c.fillRect(0,0,1280,720);c.textAlign='center';
   drawMonster(c,{x:640,y:300},time,.96);
   c.fillStyle='#e8ddc4';c.font='700 84px Georgia,serif';c.fillText('THE WICK IS OUT',640,560);
@@ -69,7 +73,7 @@ function draw(){
   c.fillStyle='#eef6ff';c.font='700 84px Georgia,serif';c.fillText('YOU ESCAPED',640,420);
   c.font='italic 26px Georgia,serif';c.fillStyle='#c9d8e8';
   c.fillText('Dawn. The manor keeps the dark — and whatever is still hungry in it.',640,478);
-  c.font='21px Georgia,serif';c.fillText('Click to play again',640,540)}
+  c.font='21px Georgia,serif';c.fillText('Click to play again',640,540);c.font='17px Georgia,serif';c.fillText('Best escape: '+best+' wick-hearts left',640,578)}
 }
 // Deterministic screenshot scenes (?shot=1..4): real renders of the game's own code.
 if(shot){state='play';
