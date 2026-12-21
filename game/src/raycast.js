@@ -118,6 +118,10 @@ export function drawLantern(c,lit,t,bob){
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
 
+ // forearm from bottom edge, fist gripping handle top
+ c.strokeStyle='#c9a582';c.lineWidth=44;c.lineCap='round';
+ c.beginPath();c.moveTo(300,560);c.quadraticCurveTo(150,180,18,-96);c.stroke();
+ c.fillStyle='#dcb98f';c.beginPath();c.ellipse(0,-108,36,24,0,0,7);c.fill();
  // gauge
  c.fillStyle='#0d1119';c.beginPath();c.arc(38,88,17,0,7);c.fill();
  c.strokeStyle='#e8c96a';c.lineWidth=3;c.beginPath();c.moveTo(38,88);c.lineTo(38+Math.cos(t*.7)*11,88+Math.sin(t*.7)*11);c.stroke();
