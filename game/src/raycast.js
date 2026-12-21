@@ -36,7 +36,7 @@ export function drawScene(c,map,p,tex,lit,oil,t){
  c.fillStyle=g;c.fillRect(0,360,1280,360);
  // ceiling beams
  c.fillStyle='rgba(30,20,12,.85)';
- for(let i=0;i<5;i++){const y=40+i*i*9;c.fillRect(0,y,1280,7+i*2)}
+ for(let i=0;i<4;i++){const y=150+i*i*14;c.fillRect(0,y,1280,5+i*2)}
  // floor casting: boards move with the player, anchored to the walls
  const dirX=Math.cos(p.angle),dirY=Math.sin(p.angle);
  const planeX=-dirY*.66,planeY=dirX*.66;
