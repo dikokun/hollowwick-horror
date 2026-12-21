@@ -30,7 +30,7 @@ export function castRay(map,x,y,ang){
 }
 export function drawScene(c,map,p,tex,lit,oil,t){
  // ceiling and floor with gradient depth
- let g=c.createLinearGradient(0,0,0,360);g.addColorStop(0,'#020308');g.addColorStop(1,'#0a0806');
+ let g=c.createLinearGradient(0,0,0,360);g.addColorStop(0,'#14100c');g.addColorStop(1,'#241a12');
  c.fillStyle=g;c.fillRect(0,0,1280,360);
  g=c.createLinearGradient(0,360,0,720);g.addColorStop(0,'#1c130b');g.addColorStop(1,'#050302');
  c.fillStyle=g;c.fillRect(0,360,1280,360);
