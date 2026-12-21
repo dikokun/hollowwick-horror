@@ -89,8 +89,8 @@ export function drawLantern(c,lit,t,bob){
   halo.addColorStop(0,'rgba(255,185,95,.30)');halo.addColorStop(1,'rgba(255,185,95,0)');
   c.fillStyle=halo;c.beginPath();c.arc(0,-8,340,0,7);c.fill();}
  // fist grip on the handle, like first-person lantern viewmodels: fingers curl under the bar
- c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(200,190);c.quadraticCurveTo(130,40,66,-84);c.lineTo(112,-114);c.quadraticCurveTo(170,-2,260,160);c.closePath();c.fill();
- c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(68,-74);c.lineTo(104,-100);c.lineTo(116,-76);c.lineTo(82,-50);c.closePath();c.fill();
+ c.fillStyle='#1d2c4a';c.beginPath();c.moveTo(200,190);c.quadraticCurveTo(120,20,40,-96);c.lineTo(88,-126);c.quadraticCurveTo(150,-12,260,160);c.closePath();c.fill();
+ c.fillStyle='#e8ddc4';c.beginPath();c.moveTo(44,-86);c.lineTo(82,-112);c.lineTo(94,-86);c.lineTo(58,-60);c.closePath();c.fill();
  c.fillStyle='#c9a582';c.beginPath();c.ellipse(42,-116,36,28,-.35,0,7);c.fill(); // fist
  c.fillStyle='#dcb98f';c.beginPath();c.ellipse(36,-124,33,25,-.35,0,7);c.fill();
  for(let i=0;i<4;i++){const fx=-2+i*17,fy=-146+Math.abs(i-1.5)*4;
