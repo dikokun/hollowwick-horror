@@ -32,7 +32,7 @@ addEventListener('keydown',e=>{if([' ','arrowup','arrowdown'].includes(e.key.toL
  if(e.key.toLowerCase()==='m'){muted=!muted;setMuted(muted)}
  if((e.key===' '||e.key==='Enter')&&state!=='play')reset()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-cv.addEventListener('mousemove',e=>{if(state==='play')p.angle+=(e.movementX||0)*.0026});
+cv.addEventListener('mousemove',e=>{if(state==='play'&&document.pointerLockElement)p.angle+=(e.movementX||0)*.0026});
 cv.addEventListener('click',()=>{startAudio();if(state!=='play')reset();else cv.requestPointerLock&&cv.requestPointerLock()});
 function moveEntity(e,dx,dy,map,r=.22){
  if(!solid(map,e.x+dx+Math.sign(dx)*r,e.y))e.x+=dx;
